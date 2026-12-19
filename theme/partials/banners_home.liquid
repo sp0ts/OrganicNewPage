@@ -1,0 +1,51 @@
+{% if options.home_page_banners %}
+<div id="banners" class="row mx-n2 mb-md-5 mb-4 trsn no-gutters">
+  {% if options.banner-1 == empty %}
+  <div class="col-md-3 col-6 no-banner">
+    <a href="{{store.url}}/admin/themes/options/{{theme.id}}" title="{% t 'Add your banners' %}" class="mx-2 mb-3"><img src="https://placehold.it/300x300" alt="{% t 'Add your banners' %}"><h3>{% t 'Add your banners' %}</h3></a>
+  </div>
+  {% else %}
+  <div class="col-md-3 col-6"><a href="{{ options.link-banner-1 }}" title="{{ options.title-banner-1 }}" class="mx-2 mb-3"><img src="{{ options.banner-1 }}" alt="{{ options.title-banner-1 }}">{% if options.title-banner-1 != blank%}<h3>{{ options.title-banner-1 }}</h3>{% endif %}</a></div>
+  {% endif %}
+
+  {% if options.banner-2 == empty %}
+  <div class="col-md-3 col-6 no-banner">
+    <a href="{{store.url}}/admin/themes/options/{{theme.id}}" title="{% t 'Add your banners' %}" class="mx-2 mb-3"><img src="https://placehold.it/300x300" alt="{% t 'Add your banners' %}"><h3>{% t 'Add your banners' %}</h3></a>
+  </div>
+  {% else %}
+  <div class="col-md-3 col-6"><a href="{{ options.link-banner-2 }}" title="{{ options.title-banner-2 }}" class="mx-2 mb-3"><img src="{{ options.banner-2 }}" alt="{{ options.title-banner-2 }}">{% if options.title-banner-2 != blank%}<h3>{{ options.title-banner-2 }}</h3>{% endif %}</a></div>
+  {% endif %}
+
+  {% if options.banner-3 == empty %}
+  <div class="col-md-3 col-6 no-banner">
+    <a href="{{store.url}}/admin/themes/options/{{theme.id}}" title="{% t 'Add your banners' %}" class="mx-2 mb-3"><img src="https://placehold.it/300x300" alt="{% t 'Add your banners' %}"><h3>{% t 'Add your banners' %}</h3></a>
+  </div>
+  {% else %}
+  <div class="col-md-3 col-6"><a href="{{ options.link-banner-3 }}" title="{{ options.title-banner-3 }}" class="mx-2 mb-3"><img src="{{ options.banner-3 }}" alt="{{ options.title-banner-3 }}">{% if options.title-banner-3 != blank%}<h3>{{ options.title-banner-3 }}</h3>{% endif %}</a></div>
+  {% endif %}
+
+  {% if options.banner-4 == empty %}
+  <div class="col-md-3 col-6 no-banner">
+    <a href="{{store.url}}/admin/themes/options/{{theme.id}}" title="{% t 'Add your banners' %}" class="mx-2 mb-3"><img src="https://placehold.it/300x300" alt="{% t 'Add your banners' %}"><h3>{% t 'Add your banners' %}</h3></a>
+  </div>
+  {% else %}
+  <div class="col-md-3 col-6"><a href="{{ options.link-banner-4 }}" title="{{ options.title-banner-4 }}" class="mx-2 mb-3"><img src="{{ options.banner-4 }}" alt="{{ options.title-banner-4 }}">{% if options.title-banner-4 != blank%}<h3>{{ options.title-banner-4 }}</h3>{% endif %}</a></div>
+  {% endif %}
+
+  {% if options.banner-5 != empty %}
+  <div class="col-md-3 col-6"><a href="{{ options.link-banner-5 }}" title="{{ options.title-banner-5 }}" class="mx-2 mb-3"><img src="{{ options.banner-5 }}" alt="{{ options.title-banner-5 }}">{% if options.title-banner-5 != blank%}<h3>{{ options.title-banner-5 }}</h3>{% endif %}</a></div>
+  {% endif %}
+
+  {% if options.banner-6 != empty %}
+  <div class="col-md-3 col-6"><a href="{{ options.link-banner-6 }}" title="{{ options.title-banner-6 }}" class="mx-2 mb-3"><img src="{{ options.banner-6 }}" alt="{{ options.title-banner-6 }}">{% if options.title-banner-6 != blank%}<h3>{{ options.title-banner-6 }}</h3>{% endif %}</a></div>
+  {% endif %}
+
+  {% if options.banner-7 != empty %}
+  <div class="col-md-3 col-6"><a href="{{ options.link-banner-7 }}" title="{{ options.title-banner-7 }}" class="mx-2 mb-3"><img src="{{ options.banner-7 }}" alt="{{ options.title-banner-7 }}">{% if options.title-banner-7 != blank%}<h3>{{ options.title-banner-7 }}</h3>{% endif %}</a></div>
+  {% endif %}
+
+  {% if options.banner-8 != empty %}
+  <div class="col-md-3 col-6"><a href="{{ options.link-banner-8 }}" title="{{ options.title-banner-8 }}" class="mx-2 mb-3"><img src="{{ options.banner-8 }}" alt="{{ options.title-banner-8 }}">{% if options.title-banner-8 != blank%}<h3>{{ options.title-banner-8 }}</h3>{% endif %}</a></div>
+  {% endif %}
+</div>
+{% endif %}

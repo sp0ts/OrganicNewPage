@@ -1,0 +1,121 @@
+<!-- Carousel Section-->
+{% include 'carousel_home' with product %}
+
+<div class="container">
+
+  <!-- Banners Section -->
+  {% include 'banners_home' with product %}
+
+  {% case options.products_home %}
+  {% when "featured-home" or "latest-and-featured-home"  %}
+  {% if products.featured != empty %}
+  <!-- Featured Products Section -->
+  <div class="row mb-md-5 mb-4 {% if options.product_block_2_columns %}mx-md-n2 mx-n3{% else %}mx-n2{% endif %} no-gutters">
+    <div class="col-12">
+      <h2 class="block-header text-center">{% t 'Featured Products' %}</h2>
+    </div>
+    {% if products.all == empty %}
+    {% assign placeholders = "1,2,3,4" | split: "," %}
+    {% for placeholder in placeholders %}
+    <div class="col-lg-3 {% if options.product_block_2_columns %}col-6 px-md-2 px-1{% else %}col-sm-6 px-2{% endif %}">
+      {% include 'list_product_placeholder' %}
+    </div>
+    {% endfor %}
+    {% else %}
+    <!-- Featured Products -->
+    {% for product in products.featured limit:options.products_featured_limit %}
+    <div class="col-lg-3 {% if options.product_block_2_columns %}col-6 px-md-2 px-1{% else %}col-sm-6 px-2{% endif %}">
+      {% include 'list_product' with product %}
+    </div>
+    {% endfor %}
+    {% endif %}
+  </div>
+  {% endif %}
+  {% when "latest-home" or "latest-and-featured-home" %}
+  <!-- Latest Products Section -->
+  <div class="row mb-md-5 mb-4 {% if options.product_block_2_columns %}mx-md-n2 mx-n3{% else %}mx-n2{% endif %} no-gutters">
+    <div class="col-12">
+      <h2 class="block-header text-center">{% t 'Latest Products' %}</h2>
+    </div>
+    {% if products.all == empty %}
+    {% assign placeholders = "1,2,3,4" | split: "," %}
+    {% for placeholder in placeholders %}
+    <div class="col-lg-3 {% if options.product_block_2_columns %}col-6 px-md-2 px-1{% else %}col-sm-6 px-2{% endif %}">
+      {% include 'list_product_placeholder' %}
+    </div>
+    {% endfor %}
+
+    {% else %}
+    <!-- Featured Products -->
+    {% for product in products.latest limit:options.products_home_limit %}
+    <div class="col-lg-3 {% if options.product_block_2_columns %}col-6 px-md-2 px-1{% else %}col-sm-6 px-2{% endif %}">
+      {% include 'list_product' with product %}
+    </div>
+    {% endfor %}
+    {% endif %}
+  </div>
+  {% when "not-display"%}
+
+  {% endcase %}
+	
+	<!-- comentando boton blog de la pagina principal 
+
+  % include 'home_blog' %}
+  -->
+
+</div>
+
+{% if options.instafeed and social.instagram_url != blank %}
+<!-- Instagram widget -->
+<div class="container-fluid mb-5">
+  <div class="row">
+    <div class="col-12">
+      <h2 class="block-header text-center">Instagram</h2>
+    </div>
+    <div id="instagram" class="col-12 limit-{{ options.instagram-limit }}">Instagram</div>
+    {% capture follow_us_translation %}{% t "Follow Us" %}{% endcapture %}
+    <a href="{{ social.instagram_url }}" target="_blank" title="{{follow_us_translation}} @{{ social.instagram_url | split: '/' | last }}" class="btn btn-primary mt-5"><i class="fab fa-instagram" aria-hidden="true"></i> {{ follow_us_translation }}</a>
+  </div>
+</div>
+
+<!-- Instagram code -->
+<script>
+  $.ajax({
+    url: "/instagram-app/media",
+    data: {
+      count: {{ options.instagram-limit }}
+    },
+            success: function(json) {
+      for (var i in json.posts) {
+        if(i >= {{options.instagram-limit}}){continue};
+        url = json.posts[i].thumbnail_url;
+        shortcode = json.posts[i].shortcode;
+
+        newElement = document.createElement('div');
+        newElement.className = 'insta_img';
+        newElement.style = 'background-image: url(' + url + ')';
+
+        newElementLink = document.createElement('a');
+        newElementLink.href = json.posts[i].permalink;
+        newElementLink.target = "_blank";
+        newElementLink.appendChild(newElement);
+
+        var clientHeight = document.getElementById('instagram').clientHeight;
+        document.getElementById("instagram").appendChild(newElementLink);
+      }
+    }
+  });
+</script>
+{% endif %}
+
+<script>
+  function parse_str(str) {
+    return str.split('&').reduce(function(params, param) {
+      var paramSplit = param.split('=').map(function(value) {
+        return decodeURIComponent(value.replace('+', ' '));
+      });
+      params[paramSplit[0]] = paramSplit[1];
+      return params;
+    }, {});
+  }
+</script>

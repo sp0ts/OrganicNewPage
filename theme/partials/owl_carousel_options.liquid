@@ -1,0 +1,36 @@
+{% if template == 'home' or template == 'product' %}
+<script src="//cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/owl.carousel.min.js"></script>
+<script src="{{ 'owl.carousel2.thumbs.min.js' | asset }}"></script>
+
+<script>
+  {% if options.slider_responsive == false %}
+  $('#carousel-home .item').addClass('item-background');
+  {% endif %}
+  $('.home_slider').owlCarousel({
+    items:1,
+    {% if options.slider_responsive %}autoHeight:true,{% endif %}
+    loop:{% if options.slider_loop == true and slide_counter > 1 %}true,{% else %}false,{% endif %}
+		dots: true,
+		margin:0,
+		nav:true,
+		autoplay: {% if options.slider_autoplay %}true{% else %}false{% endif %},
+		{% if options.slider_autoplay %}autoplayTimeout: {{ options.slider_autoplay_speed }},{% endif %}
+		autoplayHoverPause:{% if options.slider_pause %}true,{% else %}false,{% endif %}
+		navText: ["<i class='fas fa-angle-left'></i>", "<i class='fas fa-angle-right'></i>"]
+	})
+
+  $('.product-images').owlCarousel({
+    loop: false,
+    items:1,
+    dots: false,
+    margin:0,
+    autoHeight:true,
+    nav: true,
+    thumbs: true,
+    thumbsPrerendered: true,
+    thumbs: true,
+    thumbsPrerendered: true,
+		navText: ["<i class='fas fa-angle-left'></i>", "<i class='fas fa-angle-right'></i>"]
+  });
+</script>
+{% endif %}

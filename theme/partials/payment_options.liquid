@@ -1,0 +1,60 @@
+<ul class="payment text-lg-right text-center">
+  {% if options.webpay_payment %}<li><span><img src="{{ 'pay-webpay.png' | asset }}" alt="Webpay"></span></li>{% endif %}
+  {% if options.chek_payment %}<li><span><img src="{{ 'pay-chek.png' | asset }}" alt="Chek"></span></li>{% endif %}
+  {% if options.khipu_payment %}<li><span><img src="{{ 'pay-khipu.png' | asset }}" alt="Khipu"></span></li>{% endif %}
+  {% if options.servipag_payment %}<li><span><img src="{{ 'pay-servipag.png' | asset }}" alt="Servipag"></span></li>{% endif %}
+  {% if options.mach_payment %}<li><span><img src="{{ 'pay-mach.png' | asset }}" alt="Mach"></span></li>{% endif %}
+  {% if options.flow_payment %}<li><span><img src="{{ 'pay-flow.png' | asset }}" alt="Flow"></span></li>{% endif %}
+  {% if options.caja_vecina_payment %}<li><span><img src="{{ 'pay-caja-vecina.png' | asset }}" alt="Caja Vecina"></span></li>{% endif %}
+  {% if options.multicaja_payment %}<li><span><img src="{{ 'pay-multicaja.png' | asset }}" alt="Multicaja"></span></li>{% endif %}
+  {% if options.pse_payment %}<li><span><img src="{{ 'pay-pse.png' | asset }}" alt="PSE"></span></li>{% endif %}
+  {% if options.baloto_payment %}<li><span><img src="{{ 'pay-baloto.png' | asset }}" alt="Baloto"></span></li>{% endif %}
+  {% if options.epayco_payment %}<li><span><img src="{{ 'pay-epayco.png' | asset }}" alt="ePayco"></span></li>{% endif %}
+  {% if options.efecty_payment %}<li><span><img src="{{ 'pay-efecty.png' | asset }}" alt="Efecty"></span></li>{% endif %}
+  {% if options.oxxo_payment %}<li><span><img src="{{ 'pay-oxxo.png' | asset }}" alt="Oxxo"></span></li>{% endif %}
+  {% if options.mercadopago_payment %}<li><span><img src="{{ 'pay-mercadopago.png' | asset }}" alt="Mercadopago"></span></li>{% endif %}
+  {% if options.multibanco_payment %}<li><span><img src="{{ 'pay-multibanco.png' | asset }}" alt="Multibanco"></span></li>{% endif %}
+  {% if options.mbway_payment %}<li><span><img src="{{ 'pay-mbway.png' | asset }}" alt="MBWay"></span></li>{% endif %}
+  {% if options.payu_payment %}<li><span><img src="{{ 'pay-payu.png' | asset }}" alt="PayU"></span></li>{% endif %}
+  {% if options.ideal_payment %}<li><span><img src="{{ 'pay-ideal.png' | asset }}" alt="iDEAL"></span></li>{% endif %}
+  {% if options.skrill_payment %}<li><span><img src="{{ 'pay-skrill.png' | asset }}" alt="Skrill"></span></li>{% endif %}
+  {% if options.apple_payment %}<li><span><img src="{{ 'pay-apple.png' | asset }}" alt="Apple Pay"></span></li>{% endif %}
+  {% if options.bitcoin_payment %}<li><span><img src="{{ 'pay-bitcoin.png' | asset }}" alt="Bitcoin"></span></li>{% endif %}
+  {% if options.visa_payment %}<li><span><img src="{{ 'pay-visa.png' | asset }}" alt="Visa"></span></li>{% endif %}
+  {% if options.mastercard_payment %}<li><span><img src="{{ 'pay-master.png' | asset }}" alt="Mastercard"></span></li>{% endif %}
+  {% if options.american_payment %}<li><span><img src="{{ 'pay-american.png' | asset }}" alt="American Express"></span></li>{% endif %}
+  {% if options.paypal_payment %}<li><span><img src="{{ 'pay-paypal.png' | asset }}" alt="Paypal"></span></li>{% endif %}
+  {% if options.diners_payment %}<li><span><img src="{{ 'pay-diners.png' | asset }}" alt="Diners Club"></span></li>{% endif %}
+  {% for language in languages %}
+  {% if languages.first.code == language.code %}
+  {% assign lang = language.code %}
+  {% endif %}
+  {% endfor %}
+
+  {% if options.bank_transfer_payment %}
+  <li>
+    <span>
+      {% if lang == 'es' or lang == 'cl' or lang == 'mx' or lang == 'co' or lang == 'es-PE' or lang == 'es-AR' %}
+      <img src="{{ 'pay-wire-es.png' | asset }}" alt="{% t 'Wire Transfer' %}">
+      {% elsif lang == 'pt' or lang == 'br' %}
+      <img src="{{ 'pay-wire-pt.png' | asset }}" alt="{% t 'Wire Transfer' %}">
+      {% else %}
+      <img src="{{ 'pay-wire-en.png' | asset }}" alt="{% t 'Wire Transfer' %}">
+      {% endif %}
+    </span>
+  </li>
+  {% endif %}
+  {% if options.manual_payment %}
+  <li>
+    <span>
+      {% if lang == 'es' or lang == 'cl' or lang == 'mx' or lang == 'co' or lang == 'es-PE' or lang == 'es-AR' %}
+      <img src="{{ 'pay-manual-es.png' | asset }}" alt="{% t 'Manual Payment' %}">
+      {% elsif lang == 'pt' or lang == 'br' %}
+      <img src="{{ 'pay-manual-pt.png' | asset }}" alt="{% t 'Manual Payment' %}">
+      {% else %}
+      <img src="{{ 'pay-manual-en.png' | asset }}" alt="{% t 'Manual Payment' %}">
+      {% endif %}
+    </span>
+  </li>
+  {% endif %}
+</ul>

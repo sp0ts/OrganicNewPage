@@ -1,0 +1,23 @@
+{
+  "product": {
+    "Default": {
+      "components": []
+    }
+  },
+  "category": {
+    "Default": {
+      "components": []
+    }
+  },
+  "page": {
+    "Default": {
+      "components": []
+    },
+    "Blog": {
+      "components": []
+    },
+    "Post": {
+      "components": []
+    }
+  }
+}

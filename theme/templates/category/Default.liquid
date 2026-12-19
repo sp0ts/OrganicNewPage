@@ -1,0 +1,117 @@
+<script>
+  $('.dropdown-filter').click(function(){
+    $(this).toggleClass('show');
+  });
+</script>
+<div class="container mt-lg-0 my-5">
+  <div class="row">
+    <div class="col-12">
+      <h1 class="page-header">{{category.name}}</h1>
+    </div>
+    {% if category.images.first != blank %}
+    <div class="col-12 text-center">
+      <img src="{{category.images.first}}" alt="{{category.name}}" class="img-fluid mb-4" />
+    </div>
+    {% endif %}
+    {% if category.description != blank %}
+    <h2 class="col-12 category-description">
+      {{category.description | newline_to_br}}
+    </h2>
+    {% endif %}
+  </div>
+
+  {% if category.products == empty and filters == empty %}
+  <section class="col-md-8 offset-md-2 text-center">
+    <div class="card">
+      <div class="card-body">
+        <h5>{% t "There aren't any products available in this category" %}.</h5>
+        <p>{% t "Try searching" %} {% t "again or keep shopping by clicking on the button below" %}.</p>
+        <a href="{{store.url}}" class="btn btn-secondary" title="&larr; {% t 'Go back & Keep Shopping' %}">&larr; {% t "Go back & Keep Shopping" %}</a>
+      </div>
+    </div>
+  </section>
+  {% else %}
+
+  {% paginate category.products by options.products_category_limit %}
+  <div class="row">
+    <!-- filter mobile -->
+    <div class=" {% if filters != empty %}col-6{% else %}col-12{% endif %} d-md-none">
+      <div class="row justify-content-between mt-2">
+        <div class="{% if filters != empty %}col-12{% else %}col-6{% endif %} product-qty">
+          <strong>{{paged.total}} {% t "Product(s)" %}</strong>
+        </div>
+        {% if category.products != empty and filters == empty %}
+        <div class="col-6">
+          <div class="field-group select">
+            <select class="select form-control form-control-sm" onchange="window.location.href = this.value">
+              {% for sorting_option in category.sorting_options %}
+              <option {% if sorting_option.selected %}selected="selected"{% endif %} value="{{sorting_option.url}}#body">{{sorting_option.text}}</option>
+              {% endfor %}
+            </select>
+          </div>
+        </div>
+        {% endif %}
+      </div>
+    </div>
+    {% if filters != empty %}
+    <div class="col-6 d-md-none">
+      <button id="show_filters" type="button" class="btn btn-outline-secondary btn-filter btn-block my-0 mb-3 d-md-none">
+        <i class="fas fa-sliders-h"></i> {% t "Filters" %} <span class="badge badge-light"></span>
+      </button>
+    </div>
+    {% endif %}
+    <!-- end filter mobile -->
+    {% if filters != empty %}
+    <div class="col-md-3">
+      {% include 'category_filter' %}
+    </div>
+    {% endif %}
+    <div class="{% if filters != empty %}col-md-9{% else %}col-12{% endif %}">
+      <div class="row justify-content-between mb-4">
+        <div class="col-md-5 product-qty d-none d-md-block">
+          <strong>{{paged.total}} {% t "Product(s)" %}</strong>
+        </div>
+
+        <div class="{% if filters != empty %}col-lg-6 col-md-6{%else%}col-lg-5 col-md-7{% endif %} d-none d-md-block">
+          {% if category.products != empty %}
+          <div class="form-group row">
+            <label class="col-sm-12 col-md-4 col-form-label col-form-label-sm text-md-right">{% t "Sort by" %}:</label>
+            <div class="col-sm-12 col-md-8">
+              <div class="field-group">
+                <select class="select form-control form-control-sm" onchange="window.location.href = this.value">
+                  {% for sorting_option in category.sorting_options %}
+                  <option {% if sorting_option.selected %}selected="selected"{% endif %} value="{{sorting_option.url}}#body">{{sorting_option.text}}</option>
+                  {% endfor %}
+                </select>
+              </div>
+            </div>
+          </div>
+          {% endif %}
+        </div>
+      </div>
+      <div class="row mb-md-5 mb-4 {% if options.product_block_2_columns %}mx-md-n2 mx-n3{% else %}mx-n2{% endif %}">
+        {% for product in paged.products %}
+        <div class="{% if filters != empty %}col-lg-3{% else %}col-md-3{% endif %} {% if options.product_block_2_columns %}col-6{% else %}col-sm-6{% endif %} px-2">
+          {% include 'list_product' with product %}
+        </div>
+        {% endfor %}
+        {% if filters != empty and paged.total == 0 %}
+        <section class="col-12 text-center px-2">
+          <div class="card">
+            <div class="card-body">
+              <h5>{% t "There aren't any products available with the selected filters" %}.</h5>
+              <a href="#" class="all mt-4 btn btn-secondary" title="{% t 'Clear filters' %}" onclick="window.location = window.location.href.split('?')[0];">
+                {% t "Clear filters" %}
+                <i class="fas fa-eraser"></i>
+              </a>
+            </div>
+          </div>
+        </section>
+        {% endif %}
+        {% include 'pagination' %}
+      </div>
+    </div>
+  </div>
+  {% endpaginate %}
+  {% endif %}
+</div>

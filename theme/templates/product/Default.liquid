@@ -1,0 +1,492 @@
+<div class="container my-5 pt-lg-0 pt-5 product-page">
+  <div class="row">
+    <div class="col-md-6 mb-3">
+      <div class="d-md-none text-center">
+        {% if product.brand != blank %}
+        <div class="brand">
+          {{product.brand}}
+        </div>
+        {% endif %}
+        <h2 class="product-name mb-0">{{product.name}}</h2>
+        {% if options.hide_price != true %}
+        {% if product.discount > 0 %}
+        <span class="product-form-price form-price" id="product-form-price-2" style="color: {{options.sale_tag}}!important;">{{product.price | minus:product.discount | price}}</span>
+        <span class="product-form-discount text-muted" id="product-form-discount-2">{{product.price | price}}</span>
+        {% else %}
+        <span id="product-form-price-2">{{product.price | price}}</span>
+        {% endif %}
+
+        {% if product.discount_begins and product.discount_expires %}
+        {% capture begins_date %}<strong>{{product.discount_begins | date: '%d-%m-%Y' }}</strong>{% endcapture %}
+        {% capture expires_date %}<strong>{{product.discount_expires | date: "%d-%m-%Y" }}</strong>{% endcapture %}
+        <p class="discount-date font-weight-lighter"><small>{% t "Promotion valid from %{begins_date} to %{expires_date}" | begins_date: '{{begins_date}}' | expires_date: '{{expires_date}}' %}</small></p>
+        {% endif %}
+
+        {% endif %}
+      </div>
+      <div class="main-product-image">
+        {% if product.images == empty %}
+        <!-- There's no image available -->
+        <div class="product-images owl-carousel product-slider">
+          <img class="img-hover w-100" src="{{'no-image-home.png' | asset }}" alt="{{product.name | escape}}">
+        </div>
+        <div class="text-center mt-2">{% t "There's no product image available" %}</div>
+        {% elsif product.images.size == 1 %}
+        <!-- There's only One image -->
+        <div class="product-images owl-carousel product-slider">
+          <img src="{{product.images.first}}" alt="{{product.name | escape}}" class="img-fluid" />
+        </div>
+        {% elsif product.images.size > 1 %}
+        <div id="product-carousel" class="product-images owl-carousel product-slider" data-slider-id="1">
+          <div class="item">
+            <img id="first-image" src="{{product.images.first}}" alt="{{product.name | escape}}" />
+          </div>
+          {% for image in product.images offset:1 %}
+          <div class="item">
+            <img src="{{image}}" alt="{{product.name | escape}}" />
+          </div>
+          {% endfor %}
+        </div>
+        {% endif %}
+
+        {% if product.images.size > 1 %}
+        <!-- Thumb Images -->
+        <div class="owl-thumbs mt-2 mr-n2" data-slider-id="1">
+          {% for image in product.images  %}
+          <a class="owl-thumb-item" data-image="{{forloop.index}}" href="#">
+            <img src="{{image | thumb: '100x100'}}" srcset="{{image | thumb: '100x100'}} 1x,{{image | thumb: '200x200'}} 2x" alt="{{product.name | escape}}"/ class="pb-2 pr-2">
+          </a>
+          {% endfor %}
+        </div>
+        {% endif %}
+      </div>
+    </div>
+
+    <div class="col-md-6">
+      <form id="product-form" class="form-horizontal" action="{{product.add_to_cart_url}}" method="post" enctype="multipart/form-data" name="buy">
+        <div class="form-group d-none d-md-block">
+          {% if product.brand != blank %}
+          <div class="brand">{{product.brand}}</div>
+          {% endif %}
+          <h1 class="page-header m-0 text-left">{{product.name}}</h1>
+          {% if options.hide_price != true %}
+          <div class="form-price_desktop">
+            {% if product.discount > 0 %}
+            <span class="product-form-price form-price" id="product-form-price" style="color: {{options.sale_tag}}!important;">{{product.price | minus:product.discount | price}}</span>
+            <span class="product-form-discount text-muted" id="product-form-discount">{{product.price | price}}</span>
+            {% else %}
+            <span class="product-form-price form-price" id="product-form-price">{{product.price | price}}</span>
+            {% endif %}
+          </div>
+
+          {% if product.discount_begins and product.discount_expires %}
+          {% capture begins_date %}<strong>{{product.discount_begins | date: '%d-%m-%Y' }}</strong>{% endcapture %}
+          {% capture expires_date %}<strong>{{product.discount_expires | date: "%d-%m-%Y" }}</strong>{% endcapture %}
+          <p class="discount-date font-weight-lighter">{% t "Promotion valid from %{begins_date} to %{expires_date}" | begins_date: '{{begins_date}}' | expires_date: '{{expires_date}}' %}</p>
+          {% endif %}
+
+          {% endif %}
+        </div>
+
+        {% if product.sku != blank and options.product_sku_visibility %}
+        <div id="product-sku" class="sku visible form-group">
+          <label class="form-control-label mb-0">{% t 'SKU' %}: </label>
+          <span class="sku_elem">{{product.sku}}</span>
+        </div>
+        {% else %}
+        <div id="product-sku" class="sku hidden form-group">
+          <label class="form-control-label mb-0">{% t 'SKU' %}: </label>
+          <span class="sku_elem">{{product.sku}}</span>
+        </div>
+        {% endif %}
+
+        {% if options.product_stock_visibility and product.stock_unlimited == false and product.stock > 0 %}
+        <div class="form-group {% if product.status == 'available' %}visible{% else %}hidden{% endif %}">
+          <div id="stock">
+            <label class="form-control-label">{% t "Stock" %}: </label>
+            <span class="product-form-stock">{{product.stock}}</span>
+          </div>
+        </div>
+        {% endif %}
+
+        {% if product.description != blank %}
+        <div class="form-group description">
+          <label class="form-control-label">{% t "Description" %}</label>
+          {{product.description}}
+        </div>
+        {% endif %}
+        <div class="form-group qty-select {% if product.options != empty %}visible{% else %}hidden{% endif %}">
+          {% for option in product.options %}
+          {% if option.type == 'option' %}
+          <label for="{{option.id}}" class="form-control-label">{{option.name}}</label>
+          <div class="field-group select">
+            <select id="{{option.id}}" name="{{option.id}}" class="form-control prod-options">
+              {% for value in option.values %}
+                {% assign variant_id = nil %}
+                {% assign variant_stock = nil %}
+              {% for variant in value.variants %}
+                {% for variant_value in variant.values %}
+                  {% if variant_value.id == value.id %}
+                    {% unless variant_stock != 0 and variant_stock %}
+                      {% assign variant_id = variant.id %}
+                      {% assign variant_stock = variant.stock %}
+                    {% endunless %}
+                  {% endif %}
+                {% endfor %}
+
+                {% if variant.stock_unlimited %}
+                  {% assign variant_id = variant.id %}
+                  {% assign variant_stock = 999 %}
+                {% endif %}
+              {% endfor %}
+              <option data-variant-stock="{{variant_stock}}" data-variant-id="{{variant_id}}" value="{{value.id}}">{{value.name}}</option>
+              {% endfor %}
+            </select>
+          </div>
+          {% elsif option.type == 'input' %}
+          <div class="field-group">
+            <label for="{{option.id}}" class="form-control-label">{{option.name}}</label>
+            {% for value in option.values %}
+            <input class="form-control prod-options" type="text" id="{{option.id}}" name="{{option.id}}" placeholder="{{value.name}}"/>
+            {% endfor %}
+          </div>
+          {% elsif option.type == 'text' %}
+          <div class="field-group">
+            <label for="{{option.id}}" class="form-control-label">{{option.name}}</label>
+            {% for value in option.values %}
+            <textarea class="textarea form-control prod-options" id="{{option.id}}" name='{{option.id}}' placeholder='{{value.name}}'></textarea>
+            {% endfor %}
+          </div>
+          {% elsif option.type == 'file' %}
+          <div class="field-group">
+            <label for="{{option.id}}" class="form-control-label">{{option.name}}</label>
+            {% assign file_option = true %}
+            <input class="filestyle product_option_value_file_upload prod-options" type="file" id="{{option.id}}" name="{{option.id}}"/>
+          </div>
+          {% endif %}
+
+          {% endfor %}
+        </div>
+        <!-- Out of Stock -->
+        <div class="form-group product-stock product-out-stock {% if product.stock == 0 and product.stock_unlimited == false and product.status != 'not-available' %}visible{% else %}hidden{% endif %}">
+          <label class="form-control-label">{% t "Out of stock" %}</label>
+          <p>{% t "This product has run out of stock. You may send us an inquiry about it" %}.</p>
+          {% if options.disable_shopping_cart != true %}
+          <div class="row">
+            <div class="col-md-6">
+              <a href="{{contact.url}}" class="btn btn-primary btn-sm btn-block mb-md-0 mb-2" title="{% t 'Contact Us' %}">{% t "Contact Us" %}</a>
+            </div>
+            <div class="col-md-6">
+              <a href="javascript:history.back()" class="btn btn-secondary btn-sm btn-block" title="{% t 'Continue Shopping' %}">{% t "Continue Shopping" %}</a>
+            </div>
+          </div>
+          {% endif %}
+        </div>
+        <!-- Not Available -->
+        <div class="form-group product-stock product-unavailable {% if product.status == 'not-available' %}visible{% else %}hidden{% endif %}">
+          <label class="form-control-label">{% t "Not Available" %}</label>
+          <p>{% t "This product is currently unavailable. You may send us an inquiry about it" %}.</p>
+          {% if options.disable_shopping_cart != true %}
+          <div class="row">
+            <div class="col-md-6">
+              <a href="{{contact.url}}" class="btn btn-primary btn-sm btn-block" title="{% t 'Contact Us' %}">{% t "Contact Us" %}</a>
+            </div>
+            <div class="col-md-6">
+              <a href="javascript:history.back()" class="btn btn-secondary btn-sm btn-block" title="{% t 'Continue Shopping' %}">{% t "Continue Shopping" %}</a>
+            </div>
+          </div>
+          {% endif %}
+        </div>
+
+        {% if options.disable_shopping_cart %}
+        <div class="form-group">
+          <div class="row">
+            <div class="col-md-6">
+              <a href="{{contact.url}}" class="btn btn-primary btn-sm btn-block" title="{% t 'Contact Us' %}">{% t "Contact Us" %}</a>
+            </div>
+            <div class="col-md-6">
+              <a href="javascript:history.back()" class="btn btn-secondary btn-sm btn-block" title="{% t 'Continue Shopping' %}">{% t "Continue Shopping" %}</a>
+            </div>
+          </div>
+        </div>
+        {% else %}
+
+        <div class="form-group product-stock product-available row no-gutters {% if product.stock > 0 and product.status == 'available' %}visible{% elsif product.stock_unlimited and product.status == 'available' %}visible{% else %} hidden{% endif %}">
+          <div class="col-lg-4 col-sm-5 text-center">
+            <label class="form-control-label">{% t "Quantity" %}</label>
+          </div>
+          <div class="col-lg-8 col-sm-7">
+
+          </div>
+          <div class="col-lg-4 col-sm-5">
+            {% capture maxStock  %} max="{{ product.stock }}" {% endcapture  %}
+            {% capture maxStockDisclaimer  %} {{ product.stock }} {% endcapture  %}
+            <div class="quantity mr-sm-2 mr-0 mb-sm-0 mb-2">
+              <input type="number" class="qty form-control text-center" id="input-qty" name="qty" min="1" value="1" readonly="readonly" {% if product.stock_unlimited != true %}{{maxStock}}{% endif %}>
+            </div>
+          </div>
+          <div class="col-lg-8 col-sm-7">
+            {% if options.display_cart_notification and file_option != true %}
+            <input type="button" id="add-to-cart" onclick="addToCart('{{product.id}}', '{{product.name | replace: "'", "" | escape }}', $('#input-qty').val(), getProductOptions());" class="btn btn-adc btn-block adc-button" value="{% t 'Add to Cart' %}" />
+            {% else %}
+            <input type="submit" id="add-to-cart" class="btn btn-adc btn-block" value="{% t 'Add to Cart' %}" />
+            {% endif %}
+          </div>
+          <div class="col-12 disclaimer text-center mt-2">{% t "Only" %} <strong>{{maxStockDisclaimer}}</strong> {% t "units of this product remain" %}</div>
+        </div>
+        {% endif %}
+
+        {% if product.fields != empty %}
+        <div class="form-group details">
+          <label class="form-control-label">{% t "Details" %}: </label>
+          <table class="table table-md table-bordered">
+            {% for field in product.fields %}
+            <tr>
+              <td><strong>{{field.label}}</strong></td>
+              <td>{{field.value}}</td>
+            </tr>
+            {% endfor %}
+          </table>
+        </div>
+        {% endif %}
+
+        {% unless product.attachments == empty %}
+        <div class="form-group">
+          <label class="form-control-label">{% t "Attachments" %}</label>
+          <table class="table table-bordered product-form_attachments">
+            <tbody>
+              {% for attachment in product.attachments %}
+              <tr>
+                <td align="left" style="width: 90%">{{attachment.name}}</td>
+                <td><a target="_blank" href="{{attachment.url}}" class="btn btn-block btn-sm btn-secondary"><i class="fas fa-download" aria-hidden="true"></i></a></td>
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+        {% endunless %}
+      </form>
+      <div id="product-sharing">
+        <ul class="list-inline social-networks">
+          <li class="list-inline-item"><strong>{% t 'Share' %}: </strong>
+            {% if options.facebook_button_on_products %}
+          <li class="list-inline-item">
+            <a href="https://www.facebook.com/sharer/sharer.php?u={{store.base_url}}{{product.url}}" class="has-tip tip-top radius button tiny button-facebook trsn" title="{% t 'Share on Facebook' %}" target="_blank" data-tooltip>
+              <i class="fab fa-facebook-f"></i>
+            </a>
+          </li>
+          {% endif %}
+
+          {% if options.twitter_button_on_products %}
+          <li class="list-inline-item">
+            <a href="https://twitter.com/share?url={{store.base_url}}{{product.url}}&text={% t 'Check this product' %} {{product.name}}" class="has-tip tip-top radius button tiny button-twitter trsn" title="{% t 'Share on Twitter' %}" target="_blank" data-tooltip>
+              <i class="fab fa-twitter"></i>
+            </a>
+          </li>
+          {% endif %}
+
+          {% if options.pinterest_button_on_products %}
+          <li class="list-inline-item">
+            <a href="https://pinterest.com/pin/create/bookmarklet/?media={{product.images.first}}&url={{store.base_url}}{{product.url}}&is_video=false&description={{product.name}}: {{ product.description | strip_html }}" class="has-tip tip-top radius button tiny button-pinterest trsn" title="{% t 'Share on Pinterest' %}" target="_blank" data-tooltip>
+              <i class="fab fa-pinterest"></i>
+            </a>
+          </li>
+          {% endif %}
+
+          {% if options.tumblr_button_on_products %}
+          <li class="list-inline-item">
+            <a class="has-tip tip-top radius button tiny button-tumblr trsn" title="{% t 'Share on Tumblr' %}" href="http://tumblr.com/widgets/share/tool?canonicalUrl={{store.base_url}}{{product.url}}">
+              <i class="fab fa-tumblr"></i>
+            </a>
+          </li>
+          <script id="tumblr-js" async src="https://assets.tumblr.com/share-button.js"></script>
+          {% endif %}
+
+          {% if options.whatsapp_button_on_products %}
+          <li class="list-inline-item d-md-none">
+            <a class="has-tip tip-top radius button tiny button-whats trsn" href="whatsapp://send?text={% t 'Check this product' %} {{product.name}} | {{store.base_url}}{{product.url}}">
+              <i class="fab fa-whatsapp"></i>
+            </a>
+          </li>
+          {% endif %}
+
+        </ul>
+      </div>
+    </div>
+    <script type="text/javascript">
+      $('#product-sharing a').click(function(){
+        return !window.open(this.href, 'Share', 'width=640,height=300');
+      });
+    </script>
+  </div>
+</div>
+
+{% if options.related_products_visibility %}
+{% include 'related_products'%}
+{% endif %}
+<script type="text/javascript">
+  $(document).ready(function(){
+    $('#product-carousel').carousel({interval: false});
+    $('.owl-thumbs > a').click(function(e){
+      e.preventDefault();
+      $("#product-carousel").carousel(parseInt($(this).attr('data-image')) -1);
+    });
+    $("#product-link").click(function () {
+      $(this).select();
+    });
+    $('.owl-thumbs > a').click(function(){
+      $('.owl-thumbs > a').removeClass('active');
+      $(this).toggleClass('active');
+    });
+    $( ".owl-thumbs > a" ).first().addClass( "active" );
+  });
+</script>
+
+{% if product.options != empty %}
+<script type="text/javascript">
+  verifyQuantity();
+
+  function verifyQuantity(){
+    var $qty = $('#input-qty');
+    var $adc = $('#add-to-cart');
+    if(parseInt($qty.val()) > parseInt($qty.attr('max'))){
+      $('#input-qty').addClass('maxStockQty');
+      $('.disclaimer').fadeIn();
+      $(".disclaimer strong" ).text( $qty.attr('max') );
+      $('#input-qty').val($qty.attr('max'));
+    } else {
+      $('#input-qty').removeClass('maxStockQty');
+      $('#add-to-cart').prop('disabled', false);
+      $('.disclaimer').fadeOut();
+    }
+  }
+
+  $(document).on('keyup','#input-qty',function(){
+    verifyQuantity();
+  });
+
+  $(document).on('click','.quantity-up',function(){
+    verifyQuantity();
+  })
+
+  $(document).on('click','.quantity-down',function(){
+    verifyQuantity();
+  })
+
+  var callbackFunction = function(event, productInfo){
+    // if productInfo is not emtpy or null
+    if(!$.isEmptyObject(productInfo)){
+
+      if (productInfo.image != '') {
+        // click thumb to change image
+        $($('.owl-thumbs > a > img').map(function(image, index){ if($(this).attr('src').includes(productInfo.image_id.toString())){return index;} })[0]).parent().click();
+      }
+
+      {% if options.product_sku_visibility %}
+      if(productInfo.sku != ''){
+        $(".sku_elem").html(productInfo.sku);
+        $('#product-sku').addClass('visible');
+        $('#product-sku').removeClass('hidden');
+      }
+       {% endif %}
+
+       //update stock
+       if((productInfo.stock == 0 && productInfo.stock_unlimited == false) || productInfo.status == 'not-available') {
+
+         $('.product-out-stock').removeClass('hidden');
+         $('.product-available').addClass('hidden');
+         $('.product-unavailable').addClass('hidden');
+         $('#stock').html('');
+         $('#stock').hide();
+       } else {
+         $('.product-available').removeClass('hidden');
+         $('.product-out-stock').addClass('hidden');
+         $('.product-unavailable').addClass('hidden');
+
+         if (productInfo.stock_unlimited == false && productInfo.stock > 0) {
+           $('#stock').html(' <label class="form-control-label mb-0">{% t "Stock" %}: </label> <span class="product-form-stock">' + productInfo.stock +'</span>');
+           $('#stock').show();
+           // if there is no discount
+         }
+         else {
+           $('#stock').html('');
+           $('#stock').hide();
+         }
+
+          }
+
+          if(productInfo.discount == 0){
+            // update price - desktop & mobile
+            $('#product-form-price-2,#product-form-price').text(productInfo.price_formatted);
+            $('#product-form-price.product-form-price-2.form-price').text(productInfo.price_formatted);
+          }
+          else{
+            // update price with discount - desktop & mobile
+            $('#product-form-price-2').text(productInfo.price_discount_formatted);
+            $('#product-form-price').text(productInfo.price_discount_formatted);
+
+            // update price
+            $('.product-form-discount').text('(' + productInfo.price_formatted + ')');
+            $('#product-form-discount').text('(' + productInfo.price_formatted + ')');
+          }
+
+          verifyQuantity();
+
+          // always change currency last
+          {% if options.currencies != empty and options.open_exchange_rates_token != empty %}
+          changeCurrency(true);
+           {% endif %}
+
+         }
+       };
+
+        $(document).ready(function(){
+          $(".product_option_value_file_upload").filestyle({icon: false});
+
+          Jumpseller.productVariantListener(".qty-select select", {product: '{{ product | json }}', callback: callbackFunction});
+          selectInitialStock();
+        });
+
+  function selectInitialStock(){
+    var productInfo = {{ product | json }};
+    for(let item of productInfo){
+      let variant = item.variant;
+      let options = item.values;
+      let stockFound = false;
+      if(variant.stock != 0 || variant.stock_unlimited){
+        for(let option of options){
+          let flag = false;
+          $.each($("select.prod-options"), function( select_index, select ) {
+            if($(this).children('option').filter(":contains('" + option.value.name + "')").length !== 0){
+              $($(this)[0]).val(option.value.id).trigger('change');
+              flag = true;
+              stockFound = true;
+            }
+          });
+          if(flag) { continue; }
+        }
+        if(stockFound) { return; }
+      }
+    }
+  }
+</script>
+{% endif %}
+
+<!-- Add to cart plugin -->
+{% if options.display_cart_notification %}
+<script>
+  function getProductOptions() {
+    var options = {};
+    $(".prod-options").each(function() {
+      var option = $(this);
+      options[option.attr('id')] = option.val();
+    })
+    return options;
+  }
+</script>
+{% endif %}
+<script>
+  setTimeout(function(){
+    $('.product-page .product-images').css("background-image","none");
+	},500);
+</script>
