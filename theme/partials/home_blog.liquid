@@ -1,0 +1,26 @@
+{% if options.home_page_blog and pages.categories.category["Post"] != blank %}
+<!-- Blog Home -->
+<div id="blog-list" class="row mb-md-5 mb-4 mx-n2 no-gutters justify-content-center">
+  <div class="col-12">
+    <h2 class="block-header text-center">{% t 'Blog' %}</h2>
+  </div>
+  {% paginate pages.categories.category["Post"].pages by options.page_post_per_page %}
+  {% for page in paged.pages reversed %}
+  {% if forloop.index0 == 3 %}{% break %}{% endif %}
+  <div class="col-md-4 mb-4 px-2 text-center">
+    <a href="{{ page.url }}" title="{{ page.title }}" class="mb-md-0 mb-4 d-block">
+      {% if page.images == empty %}
+      <img class="img-fluid" src="https://placehold.it/360x240" alt="{{ page.title }}">
+      {% else %}
+      <img class="img-fluid" src="{{page.images.first | resize: '360x240'}}" srcset="{{page.images.first | resize: '360x240'}} 1x,{{page.images.first | resize: '720x480'}} 2x" alt="{{page.title}}" />
+      {% endif %}
+      <h5 class="p-2 m-0">{{ page.title }}</h5>
+    </a>
+  </div>
+  {% endfor %}
+  {% endpaginate %}
+  <div class="col-12 text-center">
+    <a href="blog" title="Blog" class="btn btn-primary mt-5">{% t 'Go to Blog' %}</a>
+  </div>
+</div>
+{% endif %}

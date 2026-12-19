@@ -1,0 +1,167 @@
+<div id="carousel-home" class="mb-5">
+  {% assign slide_counter = 0 %}
+  {% if options.slider-1 == empty and options.slider-2 == empty and options.slider-3 == empty and options.slider-4 == empty and options.slider-5 == empty %}
+
+  <!-- Carousel Empty -->
+  <div class="home_slider owl-carousel">
+
+    <div class="item" {% if options.slider_responsive != true %}style="background-image:url('{{ 'slider-1-demo.jpg' | asset }}')"{% endif %}>
+      {% if options.text-button-slider-1 == empty and options.link-slider-1 != empty %}<a href="{{options.link-slider-1}}" />{% endif %}
+      <div class="carousel-info {{ options.alignment-slider-1 }}">
+        <div class="carousel-info-inner px-md-0 px-4">
+          <a href="{{store.url}}"><h2 style="color: {{ options.title-color-slider-1 }}">{% t 'Welcome to' %} {{store.name}}</h2></a>
+          <a href="{{store.url}}" class="btn mt-3 d-none d-sm-inline-block" style="background-color:{{options.color-button-slider-1}}" title="{% t 'Welcome to' %} {{store.name}}">{% t 'Go to collection' %}</a>
+        </div>
+      </div>
+      {% if options.slider_responsive %}
+      <img src="{{ 'slider-1-demo.jpg' | asset }}" alt="{% t 'Welcome to' %} {{store.name}}">
+      {% endif %}
+      <div class="layer"></div>
+    </div>
+
+    <div class="item" {% if options.slider_responsive != true %}style="background-image:url('{{ 'slider-2-demo.jpg' | asset }}')"{% endif %}>
+      {% if options.text-button-slider-2 == empty and options.link-slider-2 != empty %}<a href="{{options.link-slider-2}}">{% endif %}
+      <div class="layer"></div>
+      <div class="carousel-info {{ options.alignment-slider-2 }}">
+        <div class="carousel-info-inner px-md-0 px-4">
+          <a href="{{store.url}}"><h2 style="color: {{ options.title-color-slider-2 }}">{% t 'Welcome to' %} {{store.name}}</h2></a>
+          <a href="{{store.url}}" class="btn mt-3 d-none d-sm-inline-block" style="background-color:{{options.color-button-slider-2}}" title="{% t 'Welcome to' %} {{store.name}}">{% t 'Go to collection' %}</a>
+        </div>
+      </div>
+      {% if options.slider_responsive %}
+      <img src="{{ 'slider-2-demo.jpg' | asset }}" alt="{% t 'Welcome to' %} {{store.name}}">
+      {% endif %}
+      {% if options.text-button-slider-2 == empty and options.link-slider-2 != empty %}</a>{% endif %}
+    </div>
+
+    <div class="item" {% if options.slider_responsive != true %}style="background-image:url('{{ 'slider-3-demo.jpg' | asset }}')"{% endif %}>
+      {% if options.text-button-slider-3 == empty and options.link-slider-3 != empty %}<a href="{{options.link-slider-3}}">{% endif %}
+      <div class="layer"></div>
+      <div class="carousel-info {{ options.alignment-slider-3 }}">
+        <div class="carousel-info-inner px-md-0 px-4">
+          <a href="{{store.url}}"><h2 style="color: {{ options.title-color-slider-3 }}">{% t 'Welcome to' %} {{store.name}}</h2></a>
+          <a href="{{store.url}}" class="btn mt-3 d-none d-sm-inline-block" style="background-color:{{options.color-button-slider-3}}" title="{% t 'Welcome to' %} {{store.name}}">{% t 'Go to collection' %}</a>
+        </div>
+      </div>
+      {% if options.slider_responsive %}
+      <img src="{{ 'slider-3-demo.jpg' | asset }}" alt="{% t 'Welcome to' %} {{store.name}}">
+      {% endif %}
+      {% if options.text-button-slider-3 == empty and options.link-slider-3 != empty %}</a>{% endif %}
+    </div>
+
+  </div>
+  {% assign slide_counter = slide_counter | plus: 2 %}
+  {% else %}
+  {% assign slide_counter = 0 %}
+  <div class="home_slider owl-carousel">
+    {% if options.slider-1 != empty %}
+    <div class="item" {% if options.slider_responsive != true %}style="background-image:url('{{options.slider-1}}')"{% endif %}>
+      {% if options.text-button-slider-1 == empty and options.link-slider-1 != empty %}<a href="{{options.link-slider-1}}">{% endif %}
+      <div class="layer"></div>
+      <div class="carousel-info {{ options.alignment-slider-1 }}">
+        <div class="carousel-info-inner px-md-0 px-4">
+          {% if options.title-slider-1 != empty %}<a href="{{ options.link-slider-1 }}" title="{{ options.title-slider-1 }}"><h2 style="color: {{ options.title-color-slider-1 }}">{{ options.title-slider-1 }}</h2></a>{% endif %}
+          {% if options.text-button-slider-1 != empty and options.link-slider-1 %}<a href="{{ options.link-slider-1 }}" class="btn mt-3 {% unless options.button-slider-1 %}d-none{% endunless %} d-sm-inline-block" style="background-color:{{options.color-button-slider-1}}" title="{{ options.text-button-slider-1 }}">{{ options.text-button-slider-1 }}</a>{% endif %}
+        </div>
+      </div>
+      {% if options.slider_responsive %}
+      <img src="{{options.slider-1}}" alt="{{ options.title-slider-1 }}">
+      {% endif %}
+      {% if options.text-button-slider-1 == empty and options.link-slider-1 != empty %}</a>{% endif %}
+    </div>
+    {% assign slide_counter = slide_counter | plus: 1 %}
+    {% endif %}
+
+
+    {% if options.slider-2 != empty %}
+    <div class="item" {% if options.slider_responsive != true %}style="background-image:url('{{options.slider-2}}')"{% endif %}>
+      {% if options.text-button-slider-2 == empty and options.link-slider-2 != empty %}<a href="{{options.link-slider-2}}">{% endif %}
+      <div class="layer"></div>
+      <div class="carousel-info {{ options.alignment-slider-2 }}">
+        <div class="carousel-info-inner px-md-0 px-4">
+          {% if options.title-slider-2 != empty %}<a href="{{ options.link-slider-2 }}" title="{{ options.title-slider-2 }}"><h2 style="color: {{ options.title-color-slider-2 }}">{{ options.title-slider-2 }}</h2></a>{% endif %}
+          {% if options.text-button-slider-2 != empty and options.link-slider-2 %}<a href="{{ options.link-slider-2 }}" class="btn mt-3 {% unless options.button-slider-2 %}d-none{% endunless %} d-sm-inline-block" style="background-color:{{options.color-button-slider-2}}" title="{{ options.text-button-slider-2 }}">{{ options.text-button-slider-2 }}</a>{% endif %}
+        </div>
+      </div>
+      {% if options.slider_responsive %}
+      <img src="{{options.slider-2}}" alt="{{ options.title-slider-2 }}">
+      {% endif %}
+      {% if options.text-button-slider-2 == empty and options.link-slider-2 != empty %}</a>{% endif %}
+    </div>
+    {% assign slide_counter = slide_counter | plus: 1 %}
+    {% endif %}
+
+    {% if options.slider-3 != empty %}
+    <div class="item" {% if options.slider_responsive != true %}style="background-image:url('{{options.slider-3}}')"{% endif %}>
+      {% if options.text-button-slider-3 == empty and options.link-slider-3 != empty %}<a href="{{options.link-slider-3}}">{% endif %}
+      <div class="layer"></div>
+      <div class="carousel-info {{ options.alignment-slider-3 }}">
+        <div class="carousel-info-inner px-md-0 px-4">
+          {% if options.title-slider-3 != empty %}<a href="{{ options.link-slider-3 }}" title="{{ options.title-slider-3 }}"><h2 style="color: {{ options.title-color-slider-3 }}">{{ options.title-slider-3 }}</h2></a>{% endif %}
+          {% if options.text-button-slider-3 != empty and options.link-slider-3 %}<a href="{{ options.link-slider-3 }}" class="btn mt-3 {% unless options.button-slider-3 %}d-none{% endunless %} d-sm-inline-block" style="background-color:{{options.color-button-slider-3}}" title="{{ options.text-button-slider-3 }}">{{ options.text-button-slider-3 }}</a>{% endif %}
+        </div>
+      </div>
+      {% if options.slider_responsive %}
+      <img src="{{options.slider-3}}" alt="{{ options.title-slider-3 }}">
+      {% endif %}
+      {% if options.text-button-slider-3 == empty and options.link-slider-3 != empty %}</a>{% endif %}
+    </div>
+    {% assign slide_counter = slide_counter | plus: 1 %}
+    {% endif %}
+
+    {% if options.slider-4 != empty %}
+    <div class="item" {% if options.slider_responsive != true %}style="background-image:url('{{options.slider-4}}')"{% endif %}>
+      {% if options.text-button-slider-4 == empty and options.link-slider-4 != empty %}<a href="{{options.link-slider-4}}">{% endif %}
+      <div class="layer"></div>
+      <div class="carousel-info {{ options.alignment-slider-4 }}">
+        <div class="carousel-info-inner px-md-0 px-4">
+          {% if options.title-slider-4 != empty %}<a href="{{ options.link-slider-4 }}" title="{{ options.title-slider-4 }}"><h2 style="color: {{ options.title-color-slider-4 }}">{{ options.title-slider-4 }}</h2></a>{% endif %}
+          {% if options.text-button-slider-4 != empty and options.link-slider-4 %}<a href="{{ options.link-slider-4 }}" class="btn mt-3 {% unless options.button-slider-4 %}d-none{% endunless %} d-sm-inline-block" style="background-color:{{options.color-button-slider-4}}" title="{{ options.text-button-slider-4 }}">{{ options.text-button-slider-4 }}</a>{% endif %}
+        </div>
+      </div>
+      {% if options.slider_responsive %}
+      <img src="{{options.slider-4}}" alt="{{ options.title-slider-4 }}">
+      {% endif %}
+      {% if options.text-button-slider-4 == empty and options.link-slider-4 != empty %}</a>{% endif %}
+    </div>
+    {% assign slide_counter = slide_counter | plus: 1 %}
+    {% endif %}
+
+    {% if options.slider-5 != empty %}
+    <div class="item" {% if options.slider_responsive != true %}style="background-image:url('{{options.slider-5}}')"{% endif %}>
+      {% if options.text-button-slider-5 == empty and options.link-slider-5 != empty %}<a href="{{options.link-slider-5}}">{% endif %}
+      <div class="layer"></div>
+      <div class="carousel-info {{ options.alignment-slider-5 }}">
+        <div class="carousel-info-inner px-md-0 px-4">
+          {% if options.title-slider-5 != empty %}<a href="{{ options.link-slider-5 }}" title="{{ options.title-slider-5 }}"><h2 style="color: {{ options.title-color-slider-5 }}">{{ options.title-slider-5 }}</h2></a>{% endif %}
+          {% if options.text-button-slider-5 != empty and options.link-slider-5 %}<a href="{{ options.link-slider-5 }}" class="btn mt-3 {% unless options.button-slider-5 %}d-none{% endunless %} d-sm-inline-block" style="background-color:{{options.color-button-slider-5}}" title="{{ options.text-button-slider-5 }}">{{ options.text-button-slider-5 }}</a>{% endif %}
+        </div>
+      </div>
+      {% if options.slider_responsive %}
+      <img src="{{options.slider-5}}" alt="{{ options.title-slider-5 }}">
+      {% endif %}
+      {% if options.text-button-slider-5 == empty and options.link-slider-5 != empty %}</a>{% endif %}
+    </div>
+    {% assign slide_counter = slide_counter | plus: 1 %}
+    {% endif %}
+
+    {% if options.slider-6 != empty %}
+    <div class="item" {% if options.slider_responsive != true %}style="background-image:url('{{options.slider-6}}')"{% endif %}>
+      {% if options.text-button-slider-6 == empty and options.link-slider-6 != empty %}<a href="{{options.link-slider-6}}">{% endif %}
+      <div class="layer"></div>
+      <div class="carousel-info {{ options.alignment-slider-6 }}">
+        <div class="carousel-info-inner px-md-0 px-4">
+          {% if options.title-slider-6 != empty %}<a href="{{ options.link-slider-6 }}" title="{{ options.title-slider-6 }}"><h2 style="color: {{ options.title-color-slider-6 }}">{{ options.title-slider-6 }}</h2></a>{% endif %}
+          {% if options.text-button-slider-6 != empty and options.link-slider-6 %}<a href="{{ options.link-slider-6 }}" class="btn mt-3 {% unless options.button-slider-5 %}d-none{% endunless %} d-sm-inline-block" style="background-color:{{options.color-button-slider-6}}" title="{{ options.text-button-slider-6 }}">{{ options.text-button-slider-6 }}</a>{% endif %}
+        </div>
+      </div>
+      {% if options.slider_responsive %}
+      <img src="{{options.slider-6}}" alt="{{ options.title-slider-6 }}">
+      {% endif %}
+      {% if options.text-button-slider-6 == empty and options.link-slider-6 != empty %}</a>{% endif %}
+    </div>
+    {% assign slide_counter = slide_counter | plus: 1 %}
+    {% endif %}
+  </div>
+  {% endif %}
+</div>

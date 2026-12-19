@@ -1,0 +1,1037 @@
+msgid "1 second"
+msgstr "1 segundo"
+
+msgid "2 seconds"
+msgstr "2 segundos"
+
+msgid "3 seconds"
+msgstr "3 segundos"
+
+msgid "4 seconds"
+msgstr "4 segundos"
+
+msgid "5 seconds"
+msgstr "5 segundos"
+
+msgid "About us"
+msgstr "Sobre Nosotros"
+
+msgid "Activate Autoplay"
+msgstr "Activar Reproducción Automática"
+
+msgid "Activate Loop"
+msgstr "Activar Loop"
+
+msgid "Activate Pause on Hover"
+msgstr "Activar Pausa al Pasar el Mouse"
+
+msgid "Activate Responsive Slider"
+msgstr "Activar Slider Responsivo"
+
+msgid "Add"
+msgstr "Añadir"
+
+msgid "Add products"
+msgstr "Añadir productos"
+
+msgid "Add to Cart"
+msgstr "Añadir al Carro"
+
+msgid "Add to Cart Notification"
+msgstr "Notificación de Agregar al Carro"
+
+msgid "Add to cart button color"
+msgstr "Color del botón de agregar al carro"
+
+msgid "Add your banners"
+msgstr "Agrega tus Banners"
+
+msgid "Add your products"
+msgstr "Añade tus productos"
+
+msgid "All Rights Reserved."
+msgstr "Todos los derechos reservados."
+
+msgid "An email with your order summary has been sent to"
+msgstr "Hemos enviado un email con el resumen de tu pedido a"
+
+msgid "Are you new at"
+msgstr "Eres nuevo en"
+
+msgid "Attachments"
+msgstr "Archivos"
+
+msgid "Autoplay Time Out"
+msgstr "Tiempo de Espera de Reproducción Automática"
+
+msgid "Back"
+msgstr "Volver"
+
+msgid "Banner 1 Image"
+msgstr "Imagen de Banner 1"
+
+msgid "Banner 1 Link"
+msgstr "Link del Banner 1"
+
+msgid "Banner 1 Title"
+msgstr "Título de Banner 1"
+
+msgid "Banner 2 Image"
+msgstr "Imagen de Banner 2"
+
+msgid "Banner 2 Link"
+msgstr "Link de Banner 2"
+
+msgid "Banner 2 Title"
+msgstr "Título de Banner 2"
+
+msgid "Banner 3 Image"
+msgstr "Imagen de Banner 3"
+
+msgid "Banner 3 Link"
+msgstr "Link del Banner 3"
+
+msgid "Banner 3 Title"
+msgstr "Título de Banner 3"
+
+msgid "Banner 4 Link"
+msgstr "Link de Banner 4"
+
+msgid "Banner 4 Title"
+msgstr "Título de Banner 4"
+
+msgid "Banner 5 Link"
+msgstr "Link de Banner 5"
+
+msgid "Banner 5 Title"
+msgstr "Título de Banner 5"
+
+msgid "Banner 6 Link"
+msgstr "Link de Banner 6"
+
+msgid "Banner 6 Title"
+msgstr "Título de Banner 6"
+
+msgid "Banner 7 Link"
+msgstr "Link de Banner 7"
+
+msgid "Banner 7 Title"
+msgstr "Título de Banner 7"
+
+msgid "Banner 8 Link"
+msgstr "Link de Banner 8"
+
+msgid "Banner 8 Title"
+msgstr "Título de Banner 8"
+
+msgid "Billing Address"
+msgstr "Dirección de Facturación"
+
+msgid "Blocks Titles Font Size"
+msgstr "Tamaño de Títulos de los Bloques"
+
+msgid "Blog"
+msgstr "Blog"
+
+msgid "Blog Posts per Page"
+msgstr "Publicaciones de Blog por Página"
+
+msgid "Bought in:"
+msgstr "Comprado en:"
+
+msgid "By registering at our shop, you will make more expedite the checkout process, you can add multiple shipping addresses, view and track your orders, and more."
+msgstr "Al registrarse en nuestra tienda, agilizará el proceso de pago, podrá agregar varias direcciones de envío, ver y rastrear sus pedidos y más."
+
+msgid "Call us"
+msgstr "Llámanos"
+
+msgid "Cart"
+msgstr "Carro"
+
+msgid "Categories"
+msgstr "Categorías"
+
+msgid "Center"
+msgstr "Centro"
+
+msgid "Check this product"
+msgstr "Ve este producto"
+
+msgid "Checkout"
+msgstr "Proceso de Pago"
+
+msgid "Choose a Currency"
+msgstr "Escoger Moneda"
+
+msgid "Choose a Language"
+msgstr "Escoger lenguaje"
+
+msgid "Clear filters"
+msgstr "Limpiar filtros"
+
+msgid "Click here to add your footer short description"
+msgstr "Click aquí para agregar tu descripción corta del footer"
+
+msgid "Click here to add your social networks links"
+msgstr "Haz clic aquí para agregar tus redes sociales"
+
+msgid "Client Address"
+msgstr "Dirección del cliente"
+
+msgid "Client Details"
+msgstr "Datos de cliente"
+
+msgid "Colors"
+msgstr "Colores"
+
+msgid "Contact"
+msgstr "Contacto"
+
+msgid "Contact Form"
+msgstr "Formulario de Contacto"
+
+msgid "Contact Information"
+msgstr "Información de contacto"
+
+msgid "Contact Phone"
+msgstr "Teléfono de Contacto"
+
+msgid "Contact Us"
+msgstr "Contáctanos"
+
+msgid "Continue Shopping"
+msgstr "Continúa Comprando"
+
+msgid "Create Password"
+msgstr "Crear contraseña"
+
+msgid "Create your Customer Account"
+msgstr "Crea tu Cuenta de Cliente"
+
+msgid "Delete"
+msgstr "Borrar"
+
+msgid "Description"
+msgstr "Descripción"
+
+msgid "Details"
+msgstr "Detalles"
+
+msgid "Disable Shopping Cart"
+msgstr "Deshabilitar Carro de Compras"
+
+msgid "Discount"
+msgstr "Descuento"
+
+msgid "Discount code"
+msgstr "Código de descuento"
+
+msgid "Discounts"
+msgstr "Descuentos"
+
+msgid "Display Contact Email"
+msgstr "Mostrar Email de Contacto"
+
+msgid "Display Product SKU"
+msgstr "Mostrar SKU del Producto"
+
+msgid "Display Product Stock"
+msgstr "Mostrar Stock del Producto"
+
+msgid "Display Related Products"
+msgstr "Mostrar Productos Relacionados"
+
+msgid "Display Top Bar"
+msgstr "Mostrar la Barra Superior"
+
+msgid "Display products on Homepage"
+msgstr "Mostrar productos en la página de inicio"
+
+msgid "Edit"
+msgstr "Editar"
+
+msgid "Edit Cart"
+msgstr "Editar Carro"
+
+msgid "Email"
+msgstr "Email"
+
+msgid "Embed code on the end of <body>"
+msgstr "Insertar código al final de <body>"
+
+msgid "Embed code on the end of <head>"
+msgstr "Insertar código al final de <head>"
+
+msgid "Enable Subscribe Form"
+msgstr "Habilitar Formulario de Suscripción"
+
+msgid "Enter your E-mail"
+msgstr "Ingresa tu E-mail"
+
+msgid "Estimated shipping cost"
+msgstr "Costo estimado de envío"
+
+msgid "Facebook Button on Products"
+msgstr "Botón de Facebook en Productos"
+
+msgid "Featured Products"
+msgstr "Productos Destacados"
+
+msgid "Featured Products on Homepage"
+msgstr "Productos destacados en la Página principal"
+
+msgid "Filter by"
+msgstr "Filtrar por"
+
+msgid "Filters"
+msgstr "Filtros"
+
+msgid "Fixed Header"
+msgstr "Encabezado Fijo"
+
+msgid "Follow Us"
+msgstr "Síguenos"
+
+msgid "Fonts"
+msgstr "Tipos de Letra"
+
+msgid "Footer"
+msgstr "Pie de Página"
+
+msgid "Footer Background"
+msgstr "Fondo de Pie de Página"
+
+msgid "Footer Text Color"
+msgstr "Color de Texto del Pie de Página"
+
+msgid "Free shipping for purchases over <b>$50</b>"
+msgstr "Envío gratuito para compras superiores a <b>$50</b>"
+
+msgid "From"
+msgstr "Desde"
+
+msgid "General"
+msgstr "General"
+
+msgid "General Font Size"
+msgstr "Tamaño de Letra General"
+
+msgid "Go back & Keep Shopping"
+msgstr "Volver y Seguir Comprando"
+
+msgid "Go to"
+msgstr "Ir a"
+
+msgid "Go to Blog"
+msgstr "Ir al Blog"
+
+msgid "Go to Shopping Cart."
+msgstr "Ir al Carro de Compras"
+
+msgid "Go to collection"
+msgstr "Ir a la colección"
+
+msgid "Grayscale image in Not available products"
+msgstr "Imagen en escala de grises en productos no disponibles"
+
+msgid "Header"
+msgstr "Cabecera"
+
+msgid "Header Background Color"
+msgstr "Color de Fondo del Encabezado"
+
+msgid "Header Icons Size"
+msgstr "Tamaño de los íconos del Encabezado"
+
+msgid "Hello"
+msgstr "Hola"
+
+msgid "Hide Order Details"
+msgstr "Ocultar Detalles del Pedido"
+
+msgid "Hide Prices"
+msgstr "Ocultar Precios"
+
+msgid "Home Banners"
+msgstr "Banners de la Página de Inicio"
+
+msgid "Home Slider"
+msgstr "Slider de Página de Inicio"
+
+msgid "If you have any question or special requirement about reimbursements or shipping please contact us at the email:"
+msgstr "Si tienes alguna pregunta o requisito especial sobre reembolsos o envíos por favor contáctanos al correo electrónico:"
+
+msgid "Information for Payment"
+msgstr "Información de Pago"
+
+msgid "Latest Articles"
+msgstr "Últimos Artículos"
+
+msgid "Latest Products"
+msgstr "Últimos Productos"
+
+msgid "Latest Products on Homepage"
+msgstr "Últimos Productos en la Página principal"
+
+msgid "Left"
+msgstr "Izquierda"
+
+msgid "Links color"
+msgstr "Color de los links"
+
+msgid "Links color hover"
+msgstr "Color de los links al pasar el mouse"
+
+msgid "Login"
+msgstr "Ingresar"
+
+msgid "Login / Sign up"
+msgstr "Ingresar / Registrarse"
+
+msgid "Login to"
+msgstr "Ingresar a"
+
+msgid "Logo Footer"
+msgstr "Logotipo del Pie de Página"
+
+msgid "Logout"
+msgstr "Salir"
+
+msgid "Mailchimp Newsletter Form Url"
+msgstr "Url de Newsletter de Mailchimp"
+
+msgid "Main Menu Alignment"
+msgstr "Alineación del Menú Principal"
+
+msgid "Main button color"
+msgstr "Color botón primario"
+
+msgid "Main button hover color"
+msgstr "Color al pasar el mouse botón primario"
+
+msgid "Make Primary"
+msgstr "Haz primario"
+
+msgid "Manual Payment"
+msgstr "Pago Manual"
+
+msgid "Max quantity of Related Products"
+msgstr "Cantidad Máxima de Productos Relacionados"
+
+msgid "Menu"
+msgstr "Menú"
+
+msgid "Menu Background Color"
+msgstr "Color de Fondo del Menú"
+
+msgid "Menu Background on Hover"
+msgstr "Color de Fondo del Menú al pasar el Mouse"
+
+msgid "Menu Font Size"
+msgstr "Tamaño de Letra del Menú"
+
+msgid "Menu Text Color"
+msgstr "Color del texto del menú"
+
+msgid "Name"
+msgstr "Nombre"
+
+msgid "New Customer Message"
+msgstr "Mensaje de Nuevo Cliente"
+
+msgid "Newsletter description"
+msgstr "Descripción del Newsletter"
+
+msgid "None"
+msgstr "Ninguno"
+
+msgid "Not Available"
+msgstr "No Disponible"
+
+msgid "Notification Color"
+msgstr "Color de la Notificación"
+
+msgid "Number of Instagram Photos"
+msgstr "Número de fotos de Instagram"
+
+msgid "Only"
+msgstr "Solo quedan"
+
+msgid "Order"
+msgstr "Pedido"
+
+msgid "Order Date"
+msgstr "Fecha del pedido"
+
+msgid "Order Total"
+msgstr "Total del pedido"
+
+msgid "Order review"
+msgstr "Revisión del pedido"
+
+msgid "Order will be Shipped to"
+msgstr "La orden será enviada a"
+
+msgid "Other Options"
+msgstr "Otras Opciones"
+
+msgid "Out of stock"
+msgstr "Agotado"
+
+msgid "Payment methods to show"
+msgstr "Métodos de pago para mostrar"
+
+msgid "Payment will be processed in %{store_currency} at the current exchange rate"
+msgstr "El pago será procesado en %{store_currency} con el tipo de cambio actual"
+
+msgid "Phone"
+msgstr "Teléfono"
+
+msgid "Pinterest Button on Products"
+msgstr "Botón de Pinterest en Productos"
+
+msgid "Place Order"
+msgstr "Confirmar Pedido"
+
+msgid "Previous Sales"
+msgstr "Ventas anteriores"
+
+msgid "Price"
+msgstr "Precio"
+
+msgid "Primary Color"
+msgstr "Color Primario"
+
+msgid "Proceed to Checkout"
+msgstr "Proceder al Pago"
+
+msgid "Product"
+msgstr "Producto"
+
+msgid "Product Block"
+msgstr "Bloque de Producto"
+
+msgid "Product Brand on Product Lists"
+msgstr "Marca del producto en los listados"
+
+msgid "Product Details"
+msgstr "Detalles del producto"
+
+msgid "Product Page"
+msgstr "Página del Producto"
+
+msgid "Product Table at Success Page"
+msgstr "Tabla de Productos en la Página de Éxito"
+
+msgid "Product(s)"
+msgstr "Producto(s)"
+
+msgid "Products per Page in Categories"
+msgstr "Productos por Página en Categorías"
+
+msgid "Products per Page in Search Result"
+msgstr "Productos por Página en el Resultado de Búsqueda"
+
+msgid "Promotion valid from %{begins_date} to %{expires_date}"
+msgstr "Promoción válida desde %{begins_date} al %{expires_date}"
+
+msgid "Promotions Text"
+msgstr "Texto de Promociones"
+
+msgid "Promotions tag color"
+msgstr "Color de la etiqueta de promociones"
+
+msgid "Qty"
+msgstr "Cantidad"
+
+msgid "Quantity"
+msgstr "Cantidad"
+
+msgid "Receive notifications about the status of your order through Messenger"
+msgstr "Reciba notificaciones sobre el estado de su pedido a través de Messenger"
+
+msgid "Register as Customer"
+msgstr "Registrarse como Cliente"
+
+msgid "Remove Product"
+msgstr "Quitar Producto"
+
+msgid "Reorder"
+msgstr "Reordenar"
+
+msgid "Review order"
+msgstr "Revisar Compra"
+
+msgid "Right"
+msgstr "Derecha"
+
+msgid "SKU"
+msgstr "SKU"
+
+msgid "Sale"
+msgstr "Oferta"
+
+msgid "Search"
+msgstr "Buscar"
+
+msgid "Search Results"
+msgstr "Resultados de Búsqueda"
+
+msgid "Search for products"
+msgstr "Buscar productos"
+
+msgid "Secondary button color"
+msgstr "Color botón secundario"
+
+msgid "See my Details"
+msgstr "Ver mis Detalles"
+
+msgid "Send us a message and we will reply to you as quick as possible."
+msgstr "Envíanos un mensaje y te responderemos lo antes posible."
+
+msgid "Share"
+msgstr "Compartir"
+
+msgid "Share on Facebook"
+msgstr "Compartir en Facebook"
+
+msgid "Share on Pinterest"
+msgstr "Compartir en Pinterest"
+
+msgid "Share on Tumblr"
+msgstr "Compartir en Tumblr"
+
+msgid "Share on Twitter"
+msgstr "Compartir en Twitter"
+
+msgid "Shipping"
+msgstr "Envío"
+
+msgid "Shipping Address"
+msgstr "Dirección de Envío"
+
+msgid "Shopping Cart"
+msgstr "Carro de Compras"
+
+msgid "Shopping cart"
+msgstr "Carro de compras"
+
+msgid "Short Store Description"
+msgstr "Descripción corta de la tienda"
+
+msgid "Show 'from' on prices of products with variants"
+msgstr "Mostrar 'desde' en Precios de Productos con Variantes"
+
+msgid "Show 2 columns in mobile version"
+msgstr "Mostrar dos columnas en la versión móvil"
+
+msgid "Show American Express Payment"
+msgstr "Mostrar pago con American Express"
+
+msgid "Show Apple Pay Payment"
+msgstr "Mostrar pago con Apple Pay"
+
+msgid "Show Baloto Payment"
+msgstr "Mostrar pago con Baloto"
+
+msgid "Show Bank Transfer Payment"
+msgstr "Mostrar pago con Transferencia Bancaria"
+
+msgid "Show Bitcoin Payment"
+msgstr "Mostrar pago con Bitcoin"
+
+msgid "Show Caja Vecina Payment"
+msgstr "Mostrar pago con Caja Vecina"
+
+msgid "Show Chek Payment"
+msgstr "Mostrar pago con Chek"
+
+msgid "Show Diners Club Payment"
+msgstr "Mostrar pago con Diners Club"
+
+msgid "Show Efecty Payment"
+msgstr "Mostrar pago con Efecty"
+
+msgid "Show Flow Payment"
+msgstr "Mostrar pago con Flow"
+
+msgid "Show Instagram Feed on Home Page"
+msgstr "Mostrar feed de Instagram en página de inicio"
+
+msgid "Show Khipu Payment"
+msgstr "Mostrar pago con Khipu"
+
+msgid "Show MBWay Payment"
+msgstr "Mostrar pago con MBWay"
+
+msgid "Show Mach Payment"
+msgstr "Mostrar pago con Mach"
+
+msgid "Show Main menu vertically"
+msgstr "Mostrar el Menu Principal Vertical"
+
+msgid "Show Manual Payment"
+msgstr "Mostrar Pago Manual"
+
+msgid "Show MasterCard Payment"
+msgstr "Mostrar pago con MasterCard"
+
+msgid "Show Mercadopago Payment"
+msgstr "Mostrar pago con Mercadopago"
+
+msgid "Show Multibanco Payment"
+msgstr "Mostrar pago con Multibanco"
+
+msgid "Show Multicaja Payment"
+msgstr "Mostrar pago con Multicaja"
+
+msgid "Show Oxxo Payment"
+msgstr "Mostrar pago con Oxxo"
+
+msgid "Show PSE Payment"
+msgstr "Mostrar pago con PSE"
+
+msgid "Show PayU Payment"
+msgstr "Mostrar pago con PayU"
+
+msgid "Show Paypal Payment"
+msgstr "Mostrar pago con Paypal"
+
+msgid "Show Servipag Payment"
+msgstr "Mostrar pago con Servipag"
+
+msgid "Show Skrill Payment"
+msgstr "Mostrar pago con Skrill"
+
+msgid "Show Stripe Payment"
+msgstr "Mostrar pago con Stripe"
+
+msgid "Show Visa Payment"
+msgstr "Mostrar pago con Visa"
+
+msgid "Show Webpay Payment"
+msgstr "Mostrar pago con Webpay"
+
+msgid "Show box shadow on hover"
+msgstr "Mostrar sombra en la caja al pasar el mouse"
+
+msgid "Show button in mobile version"
+msgstr "Mostrar botón en la versión móvil"
+
+msgid "Show description"
+msgstr "Mostrar descripción"
+
+msgid "Show ePayco Payment"
+msgstr "Mostrar pago con ePayco"
+
+msgid "Show full width header"
+msgstr "Mostrar encabezado al ancho total"
+
+msgid "Show iDEAL Payment"
+msgstr "Mostrar pago con iDEAL"
+
+msgid "Show products when no search results"
+msgstr "Mostrar productos destacados cuando no hay resultados de búsqueda"
+
+msgid "Side Widget Blog"
+msgstr "Side Widget Blog"
+
+msgid "Sign Up"
+msgstr "Registrarse"
+
+msgid "Slide 1 Alignment"
+msgstr "Alineación del Slider 1"
+
+msgid "Slide 1 Button Text"
+msgstr "Texto del Botón Slide 1"
+
+msgid "Slide 1 Link"
+msgstr "Link del Slide 1"
+
+msgid "Slide 1 Title"
+msgstr "Título del Slide 1"
+
+msgid "Slide 1 Title Color"
+msgstr "Color del Título del Slider 1"
+
+msgid "Slide 2 Alignment"
+msgstr "Alineación del Slider 2"
+
+msgid "Slide 2 Button Text"
+msgstr "Texto del botón del Slide 2"
+
+msgid "Slide 2 Link"
+msgstr "Link del Slide 2"
+
+msgid "Slide 2 Title"
+msgstr "Título del Slide 2"
+
+msgid "Slide 2 Title Color"
+msgstr "Color del Título del Slider 2"
+
+msgid "Slide 3 Alignment"
+msgstr "Alineación del Slider 3"
+
+msgid "Slide 3 Button Text"
+msgstr "Texto del botón del Slide 3"
+
+msgid "Slide 3 Link"
+msgstr "Link del Slide 3"
+
+msgid "Slide 3 Title"
+msgstr "Título del Slide 3"
+
+msgid "Slide 3 Title Color"
+msgstr "Color del Título del Slider 3"
+
+msgid "Slide 4 Alignment"
+msgstr "Alineación del Slider 4"
+
+msgid "Slide 4 Button Text"
+msgstr "Texto del botón del Slide 4"
+
+msgid "Slide 4 Link"
+msgstr "Link del Slide 4"
+
+msgid "Slide 4 Title"
+msgstr "Título del Slide 4"
+
+msgid "Slide 4 Title Color"
+msgstr "Color del Título del Slider 4"
+
+msgid "Slide 5 Alignment"
+msgstr "Alineación del Slider 5"
+
+msgid "Slide 5 Button Text"
+msgstr "Slide 5 Texto del Botón"
+
+msgid "Slide 5 Link"
+msgstr "Link del Slide 5"
+
+msgid "Slide 5 Title"
+msgstr "Título del Slide 5"
+
+msgid "Slide 5 Title Color"
+msgstr "Color del Título del Slider 5"
+
+msgid "Slide 6 Alignment"
+msgstr "Alineación del Slider 6"
+
+msgid "Slide 6 Button Text"
+msgstr "Slide 6 Texto del Botón"
+
+msgid "Slide 6 Link"
+msgstr "Link del Slide 6"
+
+msgid "Slide 6 Title"
+msgstr "Slide 6 Título"
+
+msgid "Slide 6 Title Color"
+msgstr "Color del Título del Slider 6"
+
+msgid "Slider 1 Button Color"
+msgstr "Color del Botón del Slider 1"
+
+msgid "Slider 2 Button Color"
+msgstr "Color del Botón del Slider 2"
+
+msgid "Slider 3 Button Color"
+msgstr "Color del Botón del Slider 3"
+
+msgid "Slider 4 Button Color"
+msgstr "Color del Botón del Slider 4"
+
+msgid "Slider 5 Button Color"
+msgstr "Color del Botón del Slider 5"
+
+msgid "Slider 6 Button Color"
+msgstr "Color del Botón del Slider 6"
+
+msgid "Slider Background Opacity color"
+msgstr "Color de Opacidad de Fondo del Slider"
+
+msgid "Slider Opacity Percentage"
+msgstr "Porcentaje de Opacidad del Slider"
+
+msgid "Slider Titles Size"
+msgstr "Tamaño de los Títulos del Slider"
+
+msgid "Social Networks"
+msgstr "Redes Sociales"
+
+msgid "Sold out"
+msgstr "Agotado"
+
+msgid "Sort by"
+msgstr "Ordenar por"
+
+msgid "Status"
+msgstr "Estado"
+
+msgid "Stock"
+msgstr "Disponibilidad"
+
+msgid "Store Background"
+msgstr "Fondo de la Tienda"
+
+msgid "Store Info"
+msgstr "Información de la Tienda"
+
+msgid "Store Name"
+msgstr "Nombre de la Tienda"
+
+msgid "Store Name Font Size"
+msgstr "Tamaño de Letra en Nombre de la Tienda"
+
+msgid "Subscribe to Our Newsletter!"
+msgstr "Suscríbete a Nuestro Newsletter"
+
+msgid "Subscribe to our email list to receive news and offers first."
+msgstr "Suscríbete a nuestra lista de correo electrónico para recibir noticias y Ofertas primero."
+
+msgid "Subtotal"
+msgstr "Subtotal"
+
+msgid "Success"
+msgstr "Éxito"
+
+msgid "Summary"
+msgstr "Resumen"
+
+msgid "Tax"
+msgstr "Impuesto"
+
+msgid "Thank you for buying in"
+msgstr "Gracias por comprar en"
+
+msgid "The maximum price cannot be lower than the minimum price"
+msgstr "El precio máximo no puede ser inferior al precio mínimo"
+
+msgid "The minimum amount to proceed with your purchase is %{minimum}. To continue please add at least %{at_least}"
+msgstr "El monto mínimo para proceder con su compra eso %{minimum}. Para continuar por favor agregué al menos %{at_least}"
+
+msgid "The minimum quantity of products to proceed with the purchase is %{minimum}. To continue please add at least %{at_least} product(s)"
+msgstr "La cantidad mínima de productos para proceder con la compra es %{minimum}. Para continuar, agregue al menos %{at_least} producto(s)"
+
+msgid "The order"
+msgstr "El pedido"
+
+msgid "The shopping cart is currently empty. You can go back and start adding products."
+msgstr "El carro de compras está vacío. Puedes volver y comenzar a agregar productos."
+
+msgid "There aren't any products available in this category"
+msgstr "No hay productos disponibles en esta categoría"
+
+msgid "There aren't any products available with the selected filters"
+msgstr "No hay productos disponibles con los filtros seleccionados"
+
+msgid "There aren't any products that matches your search. Try searching again"
+msgstr "No hay productos que coincidan con tu búsqueda. Intenta buscar nuevamente"
+
+msgid "There's no product image available"
+msgstr "No hay imagen del producto disponible"
+
+msgid "This is your order number"
+msgstr "Este es el número de tu orden"
+
+msgid "This product has run out of stock. You may send us an inquiry about it"
+msgstr "Este producto no tiene stock disponible. Puedes enviarnos una consulta al respecto"
+
+msgid "This product is currently unavailable. You may send us an inquiry about it"
+msgstr "Este producto no está disponible. Puedes enviarnos una consulta al respecto"
+
+msgid "This product is not available"
+msgstr "Este producto no está disponible"
+
+msgid "Title Font Size"
+msgstr "Tamaño de Letra del Título"
+
+msgid "Titles"
+msgstr "Títulos"
+
+msgid "To"
+msgstr "Hasta"
+
+msgid "Top Bar"
+msgstr "Barra superior"
+
+msgid "Top Bar Background"
+msgstr "Color de Fondo de la Barra Superior"
+
+msgid "Top Bar Text Color"
+msgstr "Color del Texto de la Barra Superior"
+
+msgid "Top bar text"
+msgstr "Texto de la Barra Superior"
+
+msgid "Total"
+msgstr "Total"
+
+msgid "Tracking company"
+msgstr "Empresa de envío"
+
+msgid "Tracking number"
+msgstr "Número de seguimiento"
+
+msgid "Try searching"
+msgstr "Intenta buscar"
+
+msgid "Tumblr Button on Products"
+msgstr "Botón de Tumblr en productos"
+
+msgid "Twitter Button on Products"
+msgstr "Botón de Twitter en Productos"
+
+msgid "Unit Price"
+msgstr "Precio Unitario"
+
+msgid "View Options"
+msgstr "Ver Opciones"
+
+msgid "View Order Details"
+msgstr "Ver Detalles del Pedido"
+
+msgid "Welcome to"
+msgstr "Bienvenido a"
+
+msgid "Widget Blog Text"
+msgstr "Texto del Widget del blog"
+
+msgid "Widget Blog Title"
+msgstr "Título del widget del blog"
+
+msgid "Wire Transfer"
+msgstr "Transferencia Bancaria"
+
+msgid "You do not see what you are looking for?"
+msgstr "¿No ves lo que estás buscando?"
+
+msgid "You have not made any purchases."
+msgstr "No has realizado ninguna compra."
+
+msgid "You might also be interested in"
+msgstr "También te puede interesar"
+
+msgid "You might also like"
+msgstr "También podría gustarte"
+
+msgid "You've searched for"
+msgstr "Has buscado por"
+
+msgid "again or keep shopping by clicking on the button below"
+msgstr "nuevamente o sigue comprando al hacer click en el botón de abajo"
+
+msgid "contains the following items"
+msgstr "contiene los siguientes items"
+
+msgid "has been added to the shopping cart."
+msgstr "ha sido añadido al carro de compra."
+
+msgid "have been added to the shopping cart."
+msgstr "han sido añadidos al carro de compra."
+
+msgid "of"
+msgstr "de"
+
+msgid "units of this product remain"
+msgstr "unidades de este producto"

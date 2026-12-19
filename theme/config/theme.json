@@ -1,0 +1,18 @@
+{
+  "Info": {
+    "name": "Simple (copia)",
+    "author": "Jumpseller",
+    "default_lang": "en",
+    "use_system_translations": false,
+    "version": "1.0.0",
+    "capabilities": []
+  },
+  "Menus": {
+    "main": {
+      "name": "Main Menu"
+    },
+    "footer": {
+      "name": "Footer Menu"
+    }
+  }
+}
