@@ -1,0 +1,136 @@
+name: Jumpseller · tema borrador
+
+# Push a claude/** o preview/** con cambios en theme/  →  sube SOLO los archivos cambiados al tema borrador.
+# Manual (Actions → este workflow → Run workflow):
+#   check      verifica credenciales y que el borrador exista y NO esté publicado
+#   full       sube todo theme/ al borrador (útil tras cambiar de borrador o si quedó desfasado)
+#   import     crea un tema NUEVO en la tienda a partir de theme/ (incluye imágenes y traducciones)
+#   pull-live  trae el tema publicado a una rama sync/... para no pisar cambios hechos en el admin
+# Publicar en vivo NO está aquí: se hace a mano en el admin de Jumpseller («Aplicar»).
+
+on:
+  push:
+    branches: ["claude/**", "preview/**"]
+    paths: ["theme/**"]
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "check · full · import · pull-live"
+        type: choice
+        options: [check, full, import, pull-live]
+        default: check
+
+concurrency:
+  group: jumpseller-store
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+env:
+  JUMPSELLER_STORE: ${{ vars.JUMPSELLER_STORE }}
+
+jobs:
+  sync:
+    name: Sincronizar borrador
+    if: github.repository == 'sp0ts/OrganicNewPage' && (github.event_name == 'push' || inputs.mode == 'check' || inputs.mode == 'full')
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+
+      - name: Validar tema
+        run: node scripts/check-theme.mjs
+
+      - name: Subir al tema borrador
+        env:
+          JUMPSELLER_LOGIN_KEY: ${{ secrets.JUMPSELLER_LOGIN_KEY }}
+          JUMPSELLER_AUTH_TOKEN: ${{ secrets.JUMPSELLER_AUTH_TOKEN }}
+          JUMPSELLER_DRAFT_THEME_ID: ${{ vars.JUMPSELLER_DRAFT_THEME_ID }}
+          JUMPSELLER_PREVIEW_URL: ${{ vars.JUMPSELLER_PREVIEW_URL }}
+          MODE: ${{ github.event_name == 'push' && 'changed' || inputs.mode }}
+          BASE_SHA: ${{ github.event.before }}
+        run: node scripts/jumpseller-sync.mjs --mode "$MODE" --base "$BASE_SHA" --head "$GITHUB_SHA"
+
+  cli:
+    name: CLI oficial · ${{ inputs.mode }}
+    if: github.repository == 'sp0ts/OrganicNewPage' && github.event_name == 'workflow_dispatch' && (inputs.mode == 'import' || inputs.mode == 'pull-live')
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+      pull-requests: write
+    env:
+      JUMPSELLER_LOGIN_KEY: ${{ secrets.JUMPSELLER_LOGIN_KEY }}
+      JUMPSELLER_AUTH_TOKEN: ${{ secrets.JUMPSELLER_AUTH_TOKEN }}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+
+      - name: Instalar el CLI de Jumpseller (commit fijo; no está publicado en npm)
+        run: npm install -g "github:Jumpseller/jumpseller-cli#e00e5359f919704f59b775b35fdf934e25090086"
+
+      - name: Credenciales solo en este runner
+        run: |
+          set -euo pipefail
+          [[ "$JUMPSELLER_STORE" =~ ^[a-z0-9_-]+\.jumpseller\.com$ ]] || { echo "::error::Variable JUMPSELLER_STORE inválida (ej.: milu-spa.jumpseller.com)"; exit 1; }
+          [[ "$JUMPSELLER_LOGIN_KEY" =~ ^[0-9a-f]{32,50}$ && "$JUMPSELLER_AUTH_TOKEN" =~ ^[0-9a-f]{32,50}$ ]] || { echo "::error::Secrets de Jumpseller ausentes o con formato inválido"; exit 1; }
+          umask 077
+          mkdir -p ~/.config/jumpseller
+          printf '%s %s:%s\n' "$JUMPSELLER_STORE" "$JUMPSELLER_LOGIN_KEY" "$JUMPSELLER_AUTH_TOKEN" > ~/.config/jumpseller/credentials
+          printf '%s' "$JUMPSELLER_STORE" > ~/.config/jumpseller/store
+          jumpseller theme list
+
+      - name: Importar theme/ como tema nuevo
+        if: inputs.mode == 'import'
+        run: |
+          set -euo pipefail
+          jumpseller theme import theme
+          jumpseller theme list
+          {
+            echo "### Tema importado desde \`theme/\` (${GITHUB_SHA::7})"
+            echo "1. Renómbralo en el admin (p. ej. «Borrador Claude»)."
+            echo "2. Pon su id en la variable **JUMPSELLER_DRAFT_THEME_ID**."
+            echo "3. Copia su enlace de vista previa en la variable **JUMPSELLER_PREVIEW_URL** y en CLAUDE.md."
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Traer el tema publicado a una rama sync/
+        if: inputs.mode == 'pull-live'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          LIVE_ID="$(node scripts/jumpseller-sync.mjs --mode live-id)"
+          WORK="$(mktemp -d)"
+          jumpseller theme export "$LIVE_ID" "$WORK/live"
+          LAYOUT="$(find "$WORK/live" -path '*/templates/layout.liquid' | head -n 1)"
+          [ -n "$LAYOUT" ] || { echo "::error::La exportación no tiene templates/layout.liquid"; find "$WORK/live" -maxdepth 2; exit 1; }
+          SRC="$(dirname "$(dirname "$LAYOUT")")"
+          # Solo archivos de texto y sin borrar nada: la exportación no trae imágenes.
+          (cd "$SRC" && find . -type f \( -name '*.liquid' -o -name '*.css' -o -name '*.js' -o -name '*.json' -o -name '*.po' -o -name '*.svg' -o -name '*.txt' \) -not -path './assets/library/*' -print0) |
+            while IFS= read -r -d '' f; do mkdir -p "theme/$(dirname "$f")"; cp "$SRC/$f" "theme/$f"; done
+          if git diff --quiet -- theme && [ -z "$(git ls-files --others --exclude-standard theme)" ]; then
+            echo "Sin diferencias: el repo ya refleja el tema publicado ($LIVE_ID)." >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          BRANCH="sync/tienda-$(date -u +%Y%m%d-%H%M)"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -c "$BRANCH"
+          git add theme
+          git commit -m "sync: estado del tema publicado en Jumpseller ($LIVE_ID)"
+          git push origin "$BRANCH"
+          BODY="Cambios hechos directamente en el admin de Jumpseller (tema publicado $LIVE_ID). Revisa sobre todo theme/config/settings.json (contenido del comerciante) y fusiona antes de seguir trabajando para no pisarlos."
+          gh pr create --base main --head "$BRANCH" --title "Sync: cambios hechos en el admin de Jumpseller" --body "$BODY" \
+            || echo "No se pudo abrir el PR (activa *Allow GitHub Actions to create pull requests*). Ábrelo desde la rama \`$BRANCH\`." >> "$GITHUB_STEP_SUMMARY"
