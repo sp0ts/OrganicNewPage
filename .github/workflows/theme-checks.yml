@@ -1,0 +1,22 @@
+name: Tema · validación
+
+on:
+  push:
+    paths: ["theme/**", "scripts/check-theme.mjs"]
+  pull_request:
+    paths: ["theme/**", "scripts/check-theme.mjs"]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+      - name: Validar Liquid, JSON, referencias y secretos
+        run: node scripts/check-theme.mjs
