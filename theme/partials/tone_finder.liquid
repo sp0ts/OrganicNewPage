@@ -2,11 +2,11 @@
   Buscador de tonos (portada). Se pinta solo si esta activado y hay al menos la mano 1.
   Las fotos se suben desde Opciones del tema > Buscador de tonos. La logica esta en assets/tone-finder.js.
 {% endcomment %}
-{% if options.tone_finder_enabled and options.tone_finder_hand_1 != empty %}
+{% if options.tone_finder_enabled and options.tone_finder_hand_1 != blank %}
 {% assign tf_start_idx = 1 %}
 {% assign tf_start_src = options.tone_finder_hand_1 %}
 {% assign tf_start_label = "muy clara" %}
-{% if options.tone_finder_hand_3 != empty %}
+{% if options.tone_finder_hand_3 != blank %}
   {% assign tf_start_idx = 3 %}
   {% assign tf_start_src = options.tone_finder_hand_3 %}
   {% assign tf_start_label = "media" %}
@@ -40,22 +40,22 @@
     <div class="tf-skin-block">
       <h3 class="tf-label tf-skin-title">Tono de piel · {{ tf_start_label | escape }}</h3>
       <div class="tf-skin" role="group" aria-label="Tono de piel">
-          {% if options.tone_finder_hand_1 != empty %}
+          {% if options.tone_finder_hand_1 != blank %}
           <button type="button" class="tf-skin-btn" data-src="{{ options.tone_finder_hand_1 | escape }}" data-label="muy clara" aria-label="Piel muy clara" aria-pressed="{% if tf_start_idx == 1 %}true{% else %}false{% endif %}"><span class="tf-skin-dot" style="background:#d9b39b" aria-hidden="true"></span></button>
           {% endif %}
-          {% if options.tone_finder_hand_2 != empty %}
+          {% if options.tone_finder_hand_2 != blank %}
           <button type="button" class="tf-skin-btn" data-src="{{ options.tone_finder_hand_2 | escape }}" data-label="clara" aria-label="Piel clara" aria-pressed="{% if tf_start_idx == 2 %}true{% else %}false{% endif %}"><span class="tf-skin-dot" style="background:#c99a7c" aria-hidden="true"></span></button>
           {% endif %}
-          {% if options.tone_finder_hand_3 != empty %}
+          {% if options.tone_finder_hand_3 != blank %}
           <button type="button" class="tf-skin-btn" data-src="{{ options.tone_finder_hand_3 | escape }}" data-label="media" aria-label="Piel media" aria-pressed="{% if tf_start_idx == 3 %}true{% else %}false{% endif %}"><span class="tf-skin-dot" style="background:#b98463" aria-hidden="true"></span></button>
           {% endif %}
-          {% if options.tone_finder_hand_4 != empty %}
+          {% if options.tone_finder_hand_4 != blank %}
           <button type="button" class="tf-skin-btn" data-src="{{ options.tone_finder_hand_4 | escape }}" data-label="trigueña" aria-label="Piel trigueña" aria-pressed="{% if tf_start_idx == 4 %}true{% else %}false{% endif %}"><span class="tf-skin-dot" style="background:#a8714f" aria-hidden="true"></span></button>
           {% endif %}
-          {% if options.tone_finder_hand_5 != empty %}
+          {% if options.tone_finder_hand_5 != blank %}
           <button type="button" class="tf-skin-btn" data-src="{{ options.tone_finder_hand_5 | escape }}" data-label="morena" aria-label="Piel morena" aria-pressed="{% if tf_start_idx == 5 %}true{% else %}false{% endif %}"><span class="tf-skin-dot" style="background:#85502f" aria-hidden="true"></span></button>
           {% endif %}
-          {% if options.tone_finder_hand_6 != empty %}
+          {% if options.tone_finder_hand_6 != blank %}
           <button type="button" class="tf-skin-btn" data-src="{{ options.tone_finder_hand_6 | escape }}" data-label="profunda" aria-label="Piel profunda" aria-pressed="{% if tf_start_idx == 6 %}true{% else %}false{% endif %}"><span class="tf-skin-dot" style="background:#5f3522" aria-hidden="true"></span></button>
           {% endif %}
       </div>
