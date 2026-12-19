@@ -6,6 +6,9 @@
   <!-- Banners Section -->
   {% include 'banners_home' with product %}
 
+  <!-- Buscador de tonos -->
+  {% include 'tone_finder' %}
+
   {% case options.products_home %}
   {% when "featured-home" or "latest-and-featured-home"  %}
   {% if products.featured != empty %}

@@ -842,6 +842,41 @@
         }
       }
     },
+    "tone-finder": {
+      "name": "Buscador de tonos",
+      "icon": "image",
+      "options": {
+        "tone_finder_enabled": {
+          "name": "Mostrar buscador de tonos en la portada",
+          "type": "checkbox",
+          "default": true
+        },
+        "tone_finder_hand_1": {
+          "name": "Mano 1 · piel muy clara (900x1200)",
+          "type": "file"
+        },
+        "tone_finder_hand_2": {
+          "name": "Mano 2 · piel clara",
+          "type": "file"
+        },
+        "tone_finder_hand_3": {
+          "name": "Mano 3 · piel media",
+          "type": "file"
+        },
+        "tone_finder_hand_4": {
+          "name": "Mano 4 · piel trigueña",
+          "type": "file"
+        },
+        "tone_finder_hand_5": {
+          "name": "Mano 5 · piel morena",
+          "type": "file"
+        },
+        "tone_finder_hand_6": {
+          "name": "Mano 6 · piel profunda",
+          "type": "file"
+        }
+      }
+    },
     "home-banners": {
       "name": "Home Banners",
       "icon": "th-large",

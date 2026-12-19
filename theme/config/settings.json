@@ -192,6 +192,13 @@
     "disable_shopping_cart": false,
     "hide_price": false,
     "head_code": "",
-    "body_code": ""
+    "body_code": "",
+    "tone_finder_enabled": true,
+    "tone_finder_hand_1": null,
+    "tone_finder_hand_2": null,
+    "tone_finder_hand_3": null,
+    "tone_finder_hand_4": null,
+    "tone_finder_hand_5": null,
+    "tone_finder_hand_6": null
   }
 }
