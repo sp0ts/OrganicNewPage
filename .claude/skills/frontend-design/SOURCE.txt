@@ -1,0 +1,1 @@
+https://github.com/anthropics/claude-plugins-official/tree/c9308d8f85c0dd11919e9c9620743e5246980241/plugins/frontend-design/skills/frontend-design
