@@ -48,6 +48,9 @@ if (process.env.JUMPSELLER_API_BASE && !/^http:\/\/(127\.0\.0\.1|localhost)(:\d+
 // ---------- qué se puede sincronizar ----------
 function classify(rel) {
   if (rel.startsWith("assets/library/")) return "assets/library/ es la biblioteca de imágenes del admin: no se sincroniza";
+  // settings.json son los valores del comerciante (textos, colores, sliders, banners). Se editan en el admin
+  // y la API rechaza sus rutas de imagen ("path: not allowed in this context"), lo que cortaba la subida entera.
+  if (rel === "config/settings.json") return "config/settings.json son los valores del comerciante: se editan en el admin, no se sincronizan";
   if (!SYNC_DIRS.some((d) => rel.startsWith(d))) {
     return rel.startsWith("locales/") ? "locales/ no se sincroniza por API: usa el modo import" : "fuera de las carpetas sincronizables";
   }
