@@ -1,0 +1,18 @@
+# Credenciales: nunca al repo (el CLI de Jumpseller las guarda en ~/.config/jumpseller)
+.config/
+credentials
+.env
+.env.*
+*.pem
+
+# Capturas y grabaciones de auditoría (los reportes .md sí se versionan)
+reports/**/*.png
+reports/**/*.jpg
+reports/**/*.jpeg
+reports/**/*.webp
+reports/**/*.webm
+
+# Entorno local
+node_modules/
+.DS_Store
+Thumbs.db

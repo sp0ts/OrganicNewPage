@@ -1,0 +1,4 @@
+# Los scripts y workflows se ejecutan en Linux (nube y GitHub Actions): siempre LF.
+*.sh  text eol=lf
+*.mjs text eol=lf
+*.yml text eol=lf
