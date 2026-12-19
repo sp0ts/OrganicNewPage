@@ -45,7 +45,7 @@ El alcance es estético y de interfaz, incluidas funciones especiales de UI. **N
 ## Comandos
 - Validar el tema antes de cada commit: `node scripts/check-theme.mjs`.
 - Desplegar: haz push a tu rama `claude/**`. El workflow `.github/workflows/jumpseller.yml` sube los archivos cambiados al tema borrador.
-- Vista previa del borrador: **URL_PENDIENTE**. Mientras no se reemplace este texto, pide la URL al humano.
+- Vista previa del borrador: https://www.organicnailschile.com/?preview=eyJfcmFpbHMiOnsiZGF0YSI6MTA1NTAxOSwiZXhwIjoiMjAyNi0xMi0yMlQxOTowNDo0Ny40NDFaIiwicHVyIjoidGhlbWUvcHJldmlldyJ9fQ--50048d492e2cef47e6488e031d60d5e6ee52533f7f9bd18cdee1a77b5745e788. Mientras no se reemplace este texto, pide la URL al humano.
 - Comprobar que el borrador ya tiene tu commit: la vista previa debe incluir `<meta name="theme-build" content="<sha del commit>">`. Esto funciona solo cuando exista `theme/partials/build_info.liquid` (ver Tarea 0).
 
 ## Equipo de agentes (`.claude/agents/`)
